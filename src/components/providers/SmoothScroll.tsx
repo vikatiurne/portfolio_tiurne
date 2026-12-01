@@ -13,6 +13,8 @@ import Lenis from "lenis";
 
 type SmoothScrollContextValue = {
   scrollToTop: () => void;
+  stopScroll: () => void;
+  startScroll: () => void;
 };
 
 const SmoothScrollContext = createContext<SmoothScrollContextValue | null>(null);
@@ -50,7 +52,18 @@ export function SmoothScroll({ children }: { children: ReactNode }) {
     lenisRef.current?.scrollTo(0, { immediate: true, force: true });
   }, []);
 
-  const value = useMemo(() => ({ scrollToTop }), [scrollToTop]);
+  const stopScroll = useCallback(() => {
+    lenisRef.current?.stop();
+  }, []);
+
+  const startScroll = useCallback(() => {
+    lenisRef.current?.start();
+  }, []);
+
+  const value = useMemo(
+    () => ({ scrollToTop, stopScroll, startScroll }),
+    [scrollToTop, stopScroll, startScroll],
+  );
 
   return (
     <SmoothScrollContext.Provider value={value}>

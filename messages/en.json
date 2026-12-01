@@ -30,39 +30,96 @@
       "travel-budget-planner": {
         "title": "Travel Budget Planner",
         "category": "Web App / Fullstack",
-        "description": "Real-time budget calculation, dynamic lists, fuel calculator and guest/user modes."
+        "description": "Real-time budget calculation, dynamic lists, fuel calculator and guest/user modes.",
+        "role": "Fullstack engineer",
+        "highlights": [
+          "Real-time budget calculation with instant total updates.",
+          "Dynamic expense lists with flexible categories.",
+          "Fuel calculator for trip cost planning.",
+          "Separate modes for guests and authenticated users."
+        ]
       },
       "wine-service-admin": {
         "title": "Wine Service Admin Panel",
         "category": "Frontend / Complex UI",
-        "description": "Flavor profile builder, chemical analysis charts, AI scenario setup and multilingual support."
+        "description": "Flavor profile builder, chemical analysis charts, AI scenario setup and multilingual support.",
+        "role": "Frontend engineer",
+        "highlights": [
+          "Flavor profile builder with deeply interconnected fields.",
+          "Interactive chemical analysis charts.",
+          "AI scenario setup through controlled forms.",
+          "Full multilingual interface support."
+        ]
       },
       "organization-chart": {
         "title": "Interactive Organization Chart",
         "category": "Frontend / Data Viz",
-        "description": "Custom nodes, auto layout, dynamic data loading on expand and search with highlighting."
+        "description": "Custom nodes, auto layout, dynamic data loading on expand and search with highlighting.",
+        "role": "Frontend engineer",
+        "highlights": [
+          "Custom nodes with rich data structures.",
+          "Auto layout for large hierarchies.",
+          "Dynamic data loading when nodes expand.",
+          "Search with highlighting for matching employees."
+        ]
       },
       "manufacturing-packing": {
         "title": "Manufacturing Packing App",
         "category": "Web API / Hardware",
-        "description": "Scales over USB/COM, QR scanning via webcam, automatic label printing and a QA emulator."
+        "description": "Scales over USB/COM, QR scanning via webcam, automatic label printing and a QA emulator.",
+        "role": "Frontend & Web API engineer",
+        "highlights": [
+          "Direct scale connection via USB/COM using Web Serial API.",
+          "QR code scanning through the webcam.",
+          "Automatic label printing without a backend.",
+          "Protocol emulator for QA testing."
+        ]
       },
       "b2b-marketplace": {
         "title": "B2B Marketplace",
         "category": "Fullstack / Backend Heavy",
-        "description": "Type-safe server actions, hidden contact model, strict JSON-validated AI search and integration tests."
+        "description": "Type-safe server actions, hidden contact model, strict JSON-validated AI search and integration tests.",
+        "role": "Fullstack engineer",
+        "highlights": [
+          "Type-safe server actions across the client/server boundary.",
+          "Hidden contact model to protect communications.",
+          "AI search with strict JSON response validation.",
+          "Integration tests for critical flows."
+        ]
       },
       "english-learning": {
         "title": "English Learning Platform",
         "category": "Fullstack / AI",
-        "description": "Multi-provider AI layer with fallback, Redis caching, 15+ entities and Docker Compose."
+        "description": "Multi-provider AI layer with fallback, Redis caching, 15+ entities and Docker Compose.",
+        "role": "Fullstack engineer",
+        "highlights": [
+          "Multi-provider AI layer with provider fallback.",
+          "Redis caching for AI responses.",
+          "15+ entities in the domain model.",
+          "Complete local setup with Docker Compose."
+        ]
       },
       "art-metall-erp": {
         "title": "Art-Metall ERP",
         "category": "Case Study / Architecture",
-        "description": "35% code reduction, 65% drawer logic refactor and a modular column system for 7 tables and 4 roles."
+        "description": "35% code reduction, 65% drawer logic refactor and a modular column system for 7 tables and 4 roles.",
+        "role": "Architect and engineer",
+        "highlights": [
+          "Reduced code from roughly 14,000 to 9,000 lines.",
+          "Refactored drawer logic by roughly 65%.",
+          "Modular column system for 7 data tables.",
+          "Support for 4 roles with different access rights."
+        ]
       }
     }
+  },
+  "Modal": {
+    "description": "Overview",
+    "role": "My role",
+    "stack": "Stack",
+    "highlights": "Key highlights",
+    "open": "Open details",
+    "close": "Close details"
   },
   "Sections": {
     "aboutTitle": "About",
