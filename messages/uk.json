@@ -1,7 +1,8 @@
 {
   "Metadata": {
     "title": "Портфоліо — Frontend / Fullstack розробниця",
-    "description": "Портфоліо Frontend / Fullstack розробниці: складні вебзастосунки, інтеграції з апаратним забезпеченням та AI-продукти."
+    "description": "Портфоліо Frontend / Fullstack розробниці: складні вебзастосунки, інтеграції з апаратним забезпеченням та AI-продукти.",
+    "siteName": "Вікторія Тюрне — Портфоліо"
   },
   "Navbar": {
     "projects": "Проєкти",
@@ -196,6 +197,28 @@
       "focus": "Complex UI · AI · Hardware"
     }
   },
+  "Contact": {
+    "eyebrow": "Контакти",
+    "titleStart": "Створімо",
+    "titleAccent": "щось",
+    "titleEnd": "разом.",
+    "description": "Маєте проєкт, який потребує глибокої інженерії? Напишіть мені — обговоримо задачу, терміни та формат співпраці.",
+    "availability": "Відкрита до нових проєктів",
+    "copyEmail": "Скопіювати email",
+    "copied": "Скопіювано!",
+    "copyFailed": "Не вдалося скопіювати",
+    "linkedin": "LinkedIn",
+    "github": "GitHub",
+    "telegram": "Telegram"
+  },
+  "Footer": {
+    "role": "Frontend / Fullstack розробниця",
+    "rights": "Всі права захищено",
+    "backToTop": "Нагору"
+  },
+  "Loading": {
+    "label": "Завантаження портфоліо"
+  },
   "Modal": {
     "description": "Опис",
     "role": "Моя роль",
@@ -203,9 +226,5 @@
     "highlights": "Ключові особливості",
     "open": "Відкрити деталі",
     "close": "Закрити деталі"
-  },
-  "Sections": {
-    "contactTitle": "Створімо щось разом",
-    "contactDescription": "Контакти та варіанти співпраці з'являться тут."
   }
 }
