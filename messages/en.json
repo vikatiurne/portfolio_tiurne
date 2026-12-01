@@ -113,6 +113,64 @@
       }
     }
   },
+  "ERPCaseStudy": {
+    "eyebrow": "Case Study / Art-Metall ERP",
+    "title": "Less code. More control.",
+    "description": "A large-scale ERP refactor: cut the codebase by 35% and drawer logic by 65% while keeping flexibility for 7 tables and 4 roles.",
+    "metrics": {
+      "codeTitle": "Codebase",
+      "drawerTitle": "Drawer logic",
+      "before": "Before",
+      "after": "After",
+      "lines": "lines",
+      "codeReduction": "code reduction",
+      "drawerReduction": "logic reduction"
+    },
+    "modules": {
+      "title": "System modules",
+      "description": "Every module shares the same data architecture while keeping its own access scenarios.",
+      "items": {
+        "warehouse": {
+          "title": "Warehouse",
+          "description": "Stock levels, item movement and reservations in real time."
+        },
+        "procurement": {
+          "title": "Procurement",
+          "description": "Requests, suppliers and approval of purchasing decisions."
+        },
+        "finance": {
+          "title": "Finance",
+          "description": "Payments, budgeting and control over financial operations."
+        },
+        "reports": {
+          "title": "Reports",
+          "description": "Cross-module summaries with flexible filters and export."
+        }
+      }
+    },
+    "architecture": {
+      "title": "Architecture decisions",
+      "description": "Instead of duplicated interfaces — configuration, reuse and clear responsibility boundaries.",
+      "items": {
+        "columns": {
+          "title": "Column system",
+          "description": "Modular column configuration for 7 tables without copying UI code."
+        },
+        "roles": {
+          "title": "Role scenarios",
+          "description": "4 roles with distinct permissions and data display options."
+        },
+        "drawer": {
+          "title": "Extracted drawer logic",
+          "description": "Refactoring the complex layer reduced its code by roughly 65%."
+        }
+      }
+    },
+    "outcome": {
+      "title": "Outcome",
+      "description": "Changes became cheaper to maintain, and new modules are added through configuration instead of copying logic."
+    }
+  },
   "Modal": {
     "description": "Overview",
     "role": "My role",

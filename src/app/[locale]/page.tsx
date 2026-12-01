@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getTranslations, setRequestLocale } from "next-intl/server";
+import { ERPCaseStudy } from "@/components/sections/ERPCaseStudy";
 import { Hero } from "@/components/sections/Hero";
 import { Projects } from "@/components/sections/Projects";
 import { Navbar } from "@/components/ui/Navbar";
@@ -55,6 +56,7 @@ export default async function Home({ params }: PageProps<"/[locale]">) {
       <main>
         <Hero />
         <Projects />
+        <ERPCaseStudy />
 
         {sections.map((section) => (
           <section
