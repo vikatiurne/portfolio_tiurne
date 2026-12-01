@@ -1,0 +1,33 @@
+{
+  "Metadata": {
+    "title": "Portfolio — Frontend / Fullstack Engineer",
+    "description": "Portfolio of a Frontend / Fullstack engineer building complex web applications, hardware integrations and AI-powered products."
+  },
+  "Navbar": {
+    "projects": "Projects",
+    "about": "About",
+    "contact": "Contact",
+    "letsTalk": "Let's talk",
+    "openNavigation": "Open navigation",
+    "closeNavigation": "Close navigation",
+    "language": "Language"
+  },
+  "Hero": {
+    "role": "Frontend / Fullstack Engineer",
+    "titleStart": "Building",
+    "titleAccent": "complex",
+    "titleEnd": "web applications.",
+    "description": "I turn ambitious ideas into fast, accessible products — from Web APIs and hardware integrations to AI-powered fullstack systems.",
+    "cta": "View Projects",
+    "about": "About me",
+    "scroll": "Scroll to explore"
+  },
+  "Sections": {
+    "projectsTitle": "Selected work",
+    "projectsDescription": "Case studies and experiments will live here.",
+    "aboutTitle": "About",
+    "aboutDescription": "A short story about the engineer behind the work.",
+    "contactTitle": "Let's build something",
+    "contactDescription": "Contact details and collaboration options will live here."
+  }
+}

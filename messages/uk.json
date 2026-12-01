@@ -1,0 +1,33 @@
+{
+  "Metadata": {
+    "title": "Портфоліо — Frontend / Fullstack розробниця",
+    "description": "Портфоліо Frontend / Fullstack розробниці: складні вебзастосунки, інтеграції з апаратним забезпеченням та AI-продукти."
+  },
+  "Navbar": {
+    "projects": "Проєкти",
+    "about": "Про мене",
+    "contact": "Контакти",
+    "letsTalk": "Зв'язатися",
+    "openNavigation": "Відкрити навігацію",
+    "closeNavigation": "Закрити навігацію",
+    "language": "Мова"
+  },
+  "Hero": {
+    "role": "Frontend / Fullstack розробниця",
+    "titleStart": "Створюю",
+    "titleAccent": "складні",
+    "titleEnd": "вебзастосунки.",
+    "description": "Перетворюю амбітні ідеї на швидкі та доступні продукти — від Web API та роботи з обладнанням до AI-систем повного циклу.",
+    "cta": "Переглянути проєкти",
+    "about": "Про мене",
+    "scroll": "Гортайте далі"
+  },
+  "Sections": {
+    "projectsTitle": "Обрані проєкти",
+    "projectsDescription": "Кейси та експерименти з'являться тут.",
+    "aboutTitle": "Про мене",
+    "aboutDescription": "Коротка історія про розробницю за цими проєктами.",
+    "contactTitle": "Створімо щось разом",
+    "contactDescription": "Контакти та варіанти співпраці з'являться тут."
+  }
+}
