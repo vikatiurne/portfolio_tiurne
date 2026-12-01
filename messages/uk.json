@@ -22,9 +22,49 @@
     "about": "Про мене",
     "scroll": "Гортайте далі"
   },
+  "Projects": {
+    "eyebrow": "Портфоліо",
+    "title": "Проєкти з реальною складністю.",
+    "description": "Від інтеграцій із обладнанням до AI-систем — кожен проєкт розв'язує конкретну задачу.",
+    "items": {
+      "travel-budget-planner": {
+        "title": "Travel Budget Planner",
+        "category": "Вебзастосунок / Fullstack",
+        "description": "Розрахунок бюджету в реальному часі, динамічні списки, калькулятор палива та режими для гостей і користувачів."
+      },
+      "wine-service-admin": {
+        "title": "Wine Service Admin Panel",
+        "category": "Frontend / Складний UI",
+        "description": "Конструктор смакових профілів, графіки хімічного аналізу, AI-сценарії та багатомовність."
+      },
+      "organization-chart": {
+        "title": "Interactive Organization Chart",
+        "category": "Frontend / Візуалізація даних",
+        "description": "Кастомні вузли, авторозташування, динамічне підвантаження даних і пошук із підсвічуванням."
+      },
+      "manufacturing-packing": {
+        "title": "Manufacturing Packing App",
+        "category": "Web API / Обладнання",
+        "description": "Підключення ваг через USB/COM, сканування QR із вебкамери, автоматичний друк етикеток та емулятор для QA."
+      },
+      "b2b-marketplace": {
+        "title": "B2B Marketplace",
+        "category": "Fullstack / Backend",
+        "description": "Type-safe server actions, приховані контакти, AI-пошук із суворою JSON-валідацією та інтеграційні тести."
+      },
+      "english-learning": {
+        "title": "English Learning Platform",
+        "category": "Fullstack / AI",
+        "description": "Багатопровайдерний AI-шар із fallback, кешування в Redis, 15+ сутностей і Docker Compose."
+      },
+      "art-metall-erp": {
+        "title": "Art-Metall ERP",
+        "category": "Кейс / Архітектура",
+        "description": "Скорочення коду на 35%, рефакторинг drawer на 65% і модульна система колонок для 7 таблиць та 4 ролей."
+      }
+    }
+  },
   "Sections": {
-    "projectsTitle": "Обрані проєкти",
-    "projectsDescription": "Кейси та експерименти з'являться тут.",
     "aboutTitle": "Про мене",
     "aboutDescription": "Коротка історія про розробницю за цими проєктами.",
     "contactTitle": "Створімо щось разом",

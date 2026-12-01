@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Hero } from "@/components/sections/Hero";
+import { Projects } from "@/components/sections/Projects";
 import { Navbar } from "@/components/ui/Navbar";
 import { isAppLocale } from "@/i18n/routing";
 
@@ -36,11 +37,6 @@ export default async function Home({ params }: PageProps<"/[locale]">) {
 
   const sections = [
     {
-      id: "projects",
-      title: t("projectsTitle"),
-      description: t("projectsDescription"),
-    },
-    {
       id: "about",
       title: t("aboutTitle"),
       description: t("aboutDescription"),
@@ -58,6 +54,7 @@ export default async function Home({ params }: PageProps<"/[locale]">) {
 
       <main>
         <Hero />
+        <Projects />
 
         {sections.map((section) => (
           <section

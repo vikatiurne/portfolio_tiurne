@@ -22,9 +22,49 @@
     "about": "About me",
     "scroll": "Scroll to explore"
   },
+  "Projects": {
+    "eyebrow": "Portfolio",
+    "title": "Projects with real complexity.",
+    "description": "From hardware integrations to AI systems — each project solves a concrete problem.",
+    "items": {
+      "travel-budget-planner": {
+        "title": "Travel Budget Planner",
+        "category": "Web App / Fullstack",
+        "description": "Real-time budget calculation, dynamic lists, fuel calculator and guest/user modes."
+      },
+      "wine-service-admin": {
+        "title": "Wine Service Admin Panel",
+        "category": "Frontend / Complex UI",
+        "description": "Flavor profile builder, chemical analysis charts, AI scenario setup and multilingual support."
+      },
+      "organization-chart": {
+        "title": "Interactive Organization Chart",
+        "category": "Frontend / Data Viz",
+        "description": "Custom nodes, auto layout, dynamic data loading on expand and search with highlighting."
+      },
+      "manufacturing-packing": {
+        "title": "Manufacturing Packing App",
+        "category": "Web API / Hardware",
+        "description": "Scales over USB/COM, QR scanning via webcam, automatic label printing and a QA emulator."
+      },
+      "b2b-marketplace": {
+        "title": "B2B Marketplace",
+        "category": "Fullstack / Backend Heavy",
+        "description": "Type-safe server actions, hidden contact model, strict JSON-validated AI search and integration tests."
+      },
+      "english-learning": {
+        "title": "English Learning Platform",
+        "category": "Fullstack / AI",
+        "description": "Multi-provider AI layer with fallback, Redis caching, 15+ entities and Docker Compose."
+      },
+      "art-metall-erp": {
+        "title": "Art-Metall ERP",
+        "category": "Case Study / Architecture",
+        "description": "35% code reduction, 65% drawer logic refactor and a modular column system for 7 tables and 4 roles."
+      }
+    }
+  },
   "Sections": {
-    "projectsTitle": "Selected work",
-    "projectsDescription": "Case studies and experiments will live here.",
     "aboutTitle": "About",
     "aboutDescription": "A short story about the engineer behind the work.",
     "contactTitle": "Let's build something",
