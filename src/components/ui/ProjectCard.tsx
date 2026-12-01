@@ -32,8 +32,19 @@ const accentClasses: Record<ProjectAccent, string> = {
   indigo: "from-indigo-500/25 via-indigo-400/10",
 };
 
-export function ProjectCard({ project }: { project: Project }) {
+type ProjectCardProps = {
+  project: Project;
+  onOpen?: (trigger: HTMLButtonElement) => void;
+  isActive?: boolean;
+};
+
+export function ProjectCard({
+  project,
+  onOpen,
+  isActive = false,
+}: ProjectCardProps) {
   const t = useTranslations("Projects.items");
+  const tModal = useTranslations("Modal");
   const reduceMotion = useReducedMotion();
 
   const handleMouseMove = (event: MouseEvent<HTMLElement>) => {
@@ -56,11 +67,16 @@ export function ProjectCard({ project }: { project: Project }) {
 
   return (
     <motion.article
+      layoutId={project.id}
       variants={cardVariants}
       onMouseMove={handleMouseMove}
       onMouseLeave={resetSpotlight}
-      whileHover={reduceMotion ? undefined : { y: -8, scale: 1.02 }}
-      transition={{ duration: 0.4, ease: EASE }}
+      whileHover={reduceMotion || isActive ? undefined : { y: -8, scale: 1.02 }}
+      transition={{
+        duration: 0.4,
+        ease: EASE,
+        layout: { duration: 0.6, ease: EASE },
+      }}
       className={cn(
         "group relative isolate flex h-full flex-col overflow-hidden rounded-3xl border border-white/10 bg-white/5 p-6 backdrop-blur-md transition-colors duration-500 hover:border-white/20 [--mouse-x:50%] [--mouse-y:50%] md:p-8",
         sizeClasses[project.size],
@@ -122,6 +138,15 @@ export function ProjectCard({ project }: { project: Project }) {
           </ul>
         </div>
       </div>
+
+      {onOpen && (
+        <button
+          type="button"
+          onClick={(event) => onOpen(event.currentTarget)}
+          aria-label={`${t(`${project.id}.title`)} — ${tModal("open")}`}
+          className="absolute inset-0 z-20 cursor-pointer rounded-3xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+        />
+      )}
     </motion.article>
   );
 }
