@@ -8,11 +8,21 @@ type MagneticButtonProps = {
   href: string;
   children: ReactNode;
   className?: string;
+  target?: string;
+  rel?: string;
+  ariaLabel?: string;
 };
 
 const springConfig = { stiffness: 240, damping: 18, mass: 0.4 };
 
-export function MagneticButton({ href, children, className }: MagneticButtonProps) {
+export function MagneticButton({
+  href,
+  children,
+  className,
+  target,
+  rel,
+  ariaLabel,
+}: MagneticButtonProps) {
   const reduceMotion = useReducedMotion();
   const x = useSpring(0, springConfig);
   const y = useSpring(0, springConfig);
@@ -41,6 +51,9 @@ export function MagneticButton({ href, children, className }: MagneticButtonProp
 
       <motion.a
         href={href}
+        target={target}
+        rel={rel}
+        aria-label={ariaLabel}
         style={{ x, y }}
         className={cn(
           "relative z-10 inline-flex h-12 items-center justify-center gap-2 rounded-full bg-zinc-50 px-6 text-sm font-semibold text-zinc-950 will-change-transform transition-colors duration-300 hover:bg-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2 focus-visible:ring-offset-background",

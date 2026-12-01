@@ -1,7 +1,7 @@
 "use client";
 
-import type { ComponentType } from "react";
-import { motion, type Variants } from "framer-motion";
+import { useEffect, useRef, type ComponentType } from "react";
+import { motion, useAnimationFrame, useMotionValue, type Variants } from "framer-motion";
 import { useTranslations } from "next-intl";
 import { Camera, Cable, Sparkles } from "lucide-react";
 import {
@@ -83,6 +83,36 @@ function TechRow({ hidden = false }: { hidden?: boolean }) {
 
 export function TechStack() {
   const t = useTranslations("TechStack");
+  const trackRef = useRef<HTMLDivElement>(null);
+  const rowWidth = useRef(0);
+  const x = useMotionValue(0);
+
+  useEffect(() => {
+    const firstRow = trackRef.current?.firstElementChild;
+
+    if (!firstRow) return;
+
+    const measure = () => {
+      rowWidth.current = firstRow.getBoundingClientRect().width;
+    };
+
+    measure();
+
+    const observer = new ResizeObserver(measure);
+    observer.observe(firstRow);
+
+    return () => observer.disconnect();
+  }, []);
+
+  useAnimationFrame((_, delta) => {
+    const width = rowWidth.current;
+
+    if (!width) return;
+
+    const next = x.get() - delta * 0.06;
+
+    x.set(next <= -width ? next + width : next);
+  });
 
   return (
     <section
@@ -113,10 +143,10 @@ export function TechStack() {
         aria-label={t("marqueeLabel")}
         className="relative mt-12 overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_10%,black_90%,transparent)]"
       >
-        <div className="marquee-track flex">
+        <motion.div ref={trackRef} className="marquee-track flex" style={{ x }}>
           <TechRow />
           <TechRow hidden />
-        </div>
+        </motion.div>
 
         <div
           aria-hidden

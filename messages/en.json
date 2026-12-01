@@ -1,7 +1,8 @@
 {
   "Metadata": {
     "title": "Portfolio — Frontend / Fullstack Engineer",
-    "description": "Portfolio of a Frontend / Fullstack engineer building complex web applications, hardware integrations and AI-powered products."
+    "description": "Portfolio of a Frontend / Fullstack engineer building complex web applications, hardware integrations and AI-powered products.",
+    "siteName": "Viktoriya Tiurne — Portfolio"
   },
   "Navbar": {
     "projects": "Projects",
@@ -196,6 +197,28 @@
       "focus": "Complex UI · AI · Hardware"
     }
   },
+  "Contact": {
+    "eyebrow": "Contact",
+    "titleStart": "Let's build",
+    "titleAccent": "something",
+    "titleEnd": "great.",
+    "description": "Have a project that needs deep engineering? Message me and we'll discuss the scope, timeline and collaboration format.",
+    "availability": "Open to new projects",
+    "copyEmail": "Copy email",
+    "copied": "Copied!",
+    "copyFailed": "Copy failed",
+    "linkedin": "LinkedIn",
+    "github": "GitHub",
+    "telegram": "Telegram"
+  },
+  "Footer": {
+    "role": "Frontend / Fullstack Engineer",
+    "rights": "All rights reserved",
+    "backToTop": "Back to top"
+  },
+  "Loading": {
+    "label": "Loading portfolio"
+  },
   "Modal": {
     "description": "Overview",
     "role": "My role",
@@ -203,9 +226,5 @@
     "highlights": "Key highlights",
     "open": "Open details",
     "close": "Close details"
-  },
-  "Sections": {
-    "contactTitle": "Let's build something",
-    "contactDescription": "Contact details and collaboration options will live here."
   }
 }

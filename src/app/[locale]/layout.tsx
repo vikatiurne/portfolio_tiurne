@@ -1,9 +1,10 @@
-import type { Viewport } from "next";
+import type { Metadata, Viewport } from "next";
 import { notFound } from "next/navigation";
 import { NextIntlClientProvider } from "next-intl";
-import { setRequestLocale } from "next-intl/server";
+import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Geist, Geist_Mono } from "next/font/google";
 import { SmoothScroll } from "@/components/providers/SmoothScroll";
+import { LoadingScreen } from "@/components/ui/LoadingScreen";
 import { isAppLocale, routing } from "@/i18n/routing";
 import "../globals.css";
 
@@ -26,6 +27,46 @@ export function generateStaticParams() {
   return routing.locales.map((locale) => ({ locale }));
 }
 
+export async function generateMetadata({
+  params,
+}: LayoutProps<"/[locale]">): Promise<Metadata> {
+  const { locale } = await params;
+  const activeLocale = isAppLocale(locale) ? locale : "uk";
+  const t = await getTranslations({
+    locale: activeLocale,
+    namespace: "Metadata",
+  });
+  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000";
+  const title = t("title");
+  const description = t("description");
+
+  return {
+    metadataBase: new URL(siteUrl),
+    title: {
+      default: title,
+      template: "%s | Portfolio",
+    },
+    description,
+    applicationName: t("siteName"),
+    openGraph: {
+      type: "website",
+      locale: activeLocale === "uk" ? "uk_UA" : "en_US",
+      url: `/${activeLocale}`,
+      siteName: t("siteName"),
+      title,
+      description,
+    },
+    twitter: {
+      card: "summary_large_image",
+      title,
+      description,
+    },
+    icons: {
+      icon: "/favicon.ico",
+    },
+  };
+}
+
 export default async function RootLayout({
   children,
   params,
@@ -45,7 +86,10 @@ export default async function RootLayout({
     >
       <body className="min-h-full bg-background font-sans text-zinc-50 antialiased">
         <NextIntlClientProvider>
-          <SmoothScroll>{children}</SmoothScroll>
+          <SmoothScroll>
+            <LoadingScreen />
+            {children}
+          </SmoothScroll>
         </NextIntlClientProvider>
       </body>
     </html>
