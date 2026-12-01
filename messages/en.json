@@ -171,6 +171,31 @@
       "description": "Changes became cheaper to maintain, and new modules are added through configuration instead of copying logic."
     }
   },
+  "TechStack": {
+    "eyebrow": "Tech stack",
+    "title": "Tools I use every day.",
+    "description": "From typed frontends to server logic, data and hardware integrations.",
+    "marqueeLabel": "Technologies I work with"
+  },
+  "About": {
+    "eyebrow": "About me",
+    "title": "Engineering is about decisions, not just code.",
+    "paragraphs": [
+      "I'm a Frontend / Fullstack engineer building complex web applications — from admin panels and B2B platforms to AI-powered learning products.",
+      "I focus on interfaces where visual precision alone is not enough: performance, accessibility and maintainability matter just as much. I enjoy untangling complex logic and turning it into clear modules.",
+      "Beyond UI, I work with Web Serial API and Media Devices API for hardware integrations, and build multi-provider AI layers with fallback and caching."
+    ],
+    "stats": {
+      "projects": "projects in this portfolio",
+      "refactor": "code reduction in ERP",
+      "roles": "roles in ERP"
+    },
+    "avatar": {
+      "label": "Abstract 3D avatar of an engineer",
+      "role": "Frontend / Fullstack",
+      "focus": "Complex UI · AI · Hardware"
+    }
+  },
   "Modal": {
     "description": "Overview",
     "role": "My role",
@@ -180,8 +205,6 @@
     "close": "Close details"
   },
   "Sections": {
-    "aboutTitle": "About",
-    "aboutDescription": "A short story about the engineer behind the work.",
     "contactTitle": "Let's build something",
     "contactDescription": "Contact details and collaboration options will live here."
   }
