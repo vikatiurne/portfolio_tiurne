@@ -1,105 +1,139 @@
 "use client";
 
-import { useCallback, useRef, useState } from "react";
-import {
-  AnimatePresence,
-  LayoutGroup,
-  motion,
-  type Variants,
-} from "framer-motion";
+import { motion, type Variants } from "framer-motion";
 import { useTranslations } from "next-intl";
+import { ArrowUpRight, Image as ImageIcon } from "lucide-react";
 import { EASE } from "@/constants/animation";
 import { projects } from "@/data/projects";
-import { ProjectCard } from "@/components/ui/ProjectCard";
-import { ProjectModal } from "@/components/ui/ProjectModal";
+import { projectLinks } from "@/data/project-links";
+import { ProjectBlueprint } from "@/components/ui/ProjectBlueprint";
+import { useProjectModals } from "@/components/providers/ProjectModalProvider";
 import type { Project } from "@/types";
 
-const containerVariants: Variants = {
+const container: Variants = {
   hidden: {},
-  visible: {
-    transition: { staggerChildren: 0.12, delayChildren: 0.1 },
-  },
+  visible: { transition: { staggerChildren: 0.08, delayChildren: 0.05 } },
 };
 
-const gridVariants: Variants = {
-  hidden: {},
-  visible: {
-    transition: { staggerChildren: 0.08 },
-  },
-};
-
-const itemVariants: Variants = {
+const item: Variants = {
   hidden: { opacity: 0, y: 24 },
-  visible: {
-    opacity: 1,
-    y: 0,
-    transition: { duration: 0.8, ease: EASE },
-  },
+  visible: { opacity: 1, y: 0, transition: { duration: 0.7, ease: EASE } },
 };
 
 export function Projects() {
   const t = useTranslations("Projects");
-  const [selectedProject, setSelectedProject] = useState<Project | null>(null);
-  const triggerRef = useRef<HTMLButtonElement | null>(null);
+  const tErp = useTranslations("ERPCaseStudy");
+  const { openProject, openMedia, openErp } = useProjectModals();
 
-  const closeModal = useCallback(() => {
-    setSelectedProject(null);
-    triggerRef.current?.focus();
-  }, []);
+  const liveHref = (project: Project) =>
+    projectLinks[project.id]?.find((link) => link.kind === "live")?.href;
 
   return (
-    <section
-      id="projects"
-      className="scroll-mt-24 border-t border-white/5 bg-background px-6 py-32 md:px-10"
-    >
-      <LayoutGroup>
-        <motion.div
-          variants={containerVariants}
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true, amount: 0.1 }}
-          className="mx-auto max-w-6xl"
-        >
-          <motion.div variants={itemVariants} className="max-w-2xl">
-            <span className="text-[11px] font-medium uppercase tracking-[0.25em] text-blue-400">
-              {t("eyebrow")}
-            </span>
-            <h2 className="mt-4 text-4xl font-semibold leading-tight tracking-tight text-zinc-50 md:text-6xl">
-              {t("title")}
-            </h2>
-            <p className="mt-5 text-base leading-relaxed text-zinc-400 md:text-lg">
-              {t("description")}
-            </p>
-          </motion.div>
-
-          <motion.div
-            variants={gridVariants}
-            className="mt-14 grid auto-rows-[minmax(260px,auto)] grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3"
-          >
-            {projects.map((project) => (
-              <ProjectCard
-                key={project.id}
-                project={project}
-                isActive={selectedProject?.id === project.id}
-                onOpen={(trigger) => {
-                  triggerRef.current = trigger;
-                  setSelectedProject(project);
-                }}
-              />
-            ))}
-          </motion.div>
+    <section id="projects" className="scroll-mt-32 px-4 py-20 md:py-28">
+      <motion.div
+        variants={container}
+        initial="hidden"
+        whileInView="visible"
+        viewport={{ once: true, amount: 0.1 }}
+        className="mx-auto max-w-6xl"
+      >
+        <motion.div variants={item} className="max-w-2xl">
+          <span className="font-mono text-[11px] uppercase tracking-[0.2em] text-[var(--muted)]">
+            {t("eyebrow")}
+          </span>
+          <h2 className="mt-4 text-3xl font-bold tracking-tight text-[var(--foreground)] md:text-5xl">
+            {t("title")}
+          </h2>
+          <p className="mt-4 text-base leading-relaxed text-[var(--muted)]">
+            {t("description")}
+          </p>
         </motion.div>
 
-        <AnimatePresence>
-          {selectedProject && (
-            <ProjectModal
-              key={selectedProject.id}
-              project={selectedProject}
-              onClose={closeModal}
-            />
-          )}
-        </AnimatePresence>
-      </LayoutGroup>
+        <div className="mt-12 grid grid-cols-1 gap-5 md:grid-cols-2">
+          {projects.map((project) => {
+            const live = liveHref(project);
+            const isErp = project.id === "art-metall-erp";
+            return (
+              <motion.article
+                key={project.id}
+                variants={item}
+                className="group relative flex h-full flex-col rounded-3xl border border-[var(--surface-border)] bg-[linear-gradient(135deg,color-mix(in_srgb,var(--accent)_12%,var(--surface)),var(--surface))] p-5 transition-colors duration-200 hover:border-[var(--accent)] hover:shadow-sm sm:p-6"
+              >
+                <button
+                  type="button"
+                  onClick={() => openProject(project)}
+                  aria-label={`${t(`items.${project.id}.title`)} — ${t("details")}`}
+                  className="absolute inset-0 z-0 rounded-3xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]"
+                />
+
+                <div className="pointer-events-none relative z-10 flex h-full flex-col">
+                  <ProjectBlueprint projectId={project.id} />
+
+                  <div className="mt-5 flex items-center justify-between gap-3">
+                    <span className="text-[12px] text-[var(--muted)]">
+                      {t(`items.${project.id}.category`)}
+                    </span>
+                    <div className="pointer-events-auto flex items-center gap-2">
+                      <button
+                        type="button"
+                        onClick={() => openMedia(project)}
+                        aria-label={`${t("media")} — ${t(`items.${project.id}.title`)}`}
+                        className="inline-flex size-7 items-center justify-center rounded-md border border-[var(--surface-border)] text-[var(--muted)] transition-colors hover:border-[var(--accent)] hover:text-[var(--accent)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]"
+                      >
+                        <ImageIcon className="size-3.5" aria-hidden />
+                      </button>
+                      {live && (
+                        <a
+                          href={live}
+                          target="_blank"
+                          rel="noreferrer noopener"
+                          className="inline-flex items-center gap-1 text-[12px] font-medium text-[var(--accent)] transition-opacity hover:opacity-80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]"
+                        >
+                          {t("liveDemo")}
+                          <ArrowUpRight className="size-3.5" />
+                        </a>
+                      )}
+                    </div>
+                  </div>
+
+                  <h3 className="mt-3 text-xl font-bold tracking-tight text-[var(--foreground)]">
+                    {t(`items.${project.id}.title`)}
+                  </h3>
+                  <p className="mt-2 text-sm leading-relaxed text-[var(--muted)]">
+                    {t(`items.${project.id}.description`)}
+                  </p>
+
+                  {isErp && (
+                    <button
+                      type="button"
+                      onClick={openErp}
+                      className="pointer-events-auto mt-4 inline-flex w-fit items-center gap-1 rounded-lg border border-[var(--surface-border)] px-3 py-1.5 text-[12px] font-medium text-[var(--foreground)] transition-colors hover:border-[var(--accent)] hover:text-[var(--accent)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]"
+                    >
+                      {tErp("details")}
+                      <ArrowUpRight className="size-3.5" />
+                    </button>
+                  )}
+
+                  <div className="mt-auto pt-5">
+                    <div className="border-t border-[var(--surface-border)] pt-4">
+                      <ul className="flex flex-wrap gap-2">
+                        {project.stack.map((tech) => (
+                          <li
+                            key={tech}
+                            className="rounded-md border border-[var(--surface-border)] px-2.5 py-1 font-mono text-[11px] text-[var(--muted)]"
+                          >
+                            {tech}
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  </div>
+                </div>
+              </motion.article>
+            );
+          })}
+        </div>
+      </motion.div>
     </section>
   );
 }

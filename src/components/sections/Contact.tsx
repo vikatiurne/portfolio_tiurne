@@ -1,171 +1,104 @@
 "use client";
 
-import { useEffect, useRef, useState, type ComponentType } from "react";
-import { AnimatePresence, motion, type Variants } from "framer-motion";
+import { useEffect, useRef, useState } from "react";
+import { motion, type Variants } from "framer-motion";
 import { useTranslations } from "next-intl";
-import { Check, Copy } from "lucide-react";
+import { Copy, Mail } from "lucide-react";
 import { FaGithub, FaLinkedinIn, FaTelegram } from "react-icons/fa6";
 import { EASE } from "@/constants/animation";
-import { contact, socialLinks, type SocialId } from "@/data/contact";
-import { MagneticButton } from "@/components/ui/MagneticButton";
+import { contact } from "@/data/contact";
 
-const containerVariants: Variants = {
+const container: Variants = {
   hidden: {},
   visible: { transition: { staggerChildren: 0.1 } },
 };
 
-const itemVariants: Variants = {
-  hidden: { opacity: 0, y: 32 },
-  visible: {
-    opacity: 1,
-    y: 0,
-    transition: { duration: 0.8, ease: EASE },
-  },
+const item: Variants = {
+  hidden: { opacity: 0, y: 24 },
+  visible: { opacity: 1, y: 0, transition: { duration: 0.7, ease: EASE } },
 };
 
-const socialIcons: Record<SocialId, ComponentType<{ className?: string }>> = {
-  linkedin: FaLinkedinIn,
-  github: FaGithub,
-  telegram: FaTelegram,
-};
+const socials = [
+  { id: "linkedin", href: "https://www.linkedin.com/in/viktoriya-tiurne-558716263/", Icon: FaLinkedinIn },
+  { id: "github", href: "https://github.com/vikatiurne", Icon: FaGithub },
+  { id: "telegram", href: "https://t.me/tiurne", Icon: FaTelegram },
+] as const;
 
 export function Contact() {
   const t = useTranslations("Contact");
-  const [copyState, setCopyState] = useState<"idle" | "copied" | "failed">(
-    "idle",
-  );
+  const [copied, setCopied] = useState(false);
   const timeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
-  useEffect(() => {
-    return () => {
-      if (timeoutRef.current) {
-        clearTimeout(timeoutRef.current);
-      }
-    };
-  }, []);
+  useEffect(() => () => { if (timeoutRef.current) clearTimeout(timeoutRef.current); }, []);
 
-  const handleCopy = async () => {
+  const copyEmail = async () => {
     try {
       await navigator.clipboard.writeText(contact.email);
-      setCopyState("copied");
+      setCopied(true);
+      if (timeoutRef.current) clearTimeout(timeoutRef.current);
+      timeoutRef.current = setTimeout(() => setCopied(false), 1800);
     } catch {
-      setCopyState("failed");
+      setCopied(false);
     }
-
-    if (timeoutRef.current) {
-      clearTimeout(timeoutRef.current);
-    }
-
-    timeoutRef.current = setTimeout(() => setCopyState("idle"), 2000);
   };
 
   return (
-    <section
-      id="contact"
-      className="relative overflow-hidden scroll-mt-24 border-t border-white/5 bg-background px-6 py-32 md:px-10"
-    >
-      <div
-        aria-hidden
-        className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_20%_20%,rgba(59,130,246,0.12),transparent_35%),radial-gradient(circle_at_85%_75%,rgba(139,92,246,0.12),transparent_35%)]"
-      />
-
+    <section id="contact" className="scroll-mt-32 px-4 py-20 md:py-28">
       <motion.div
-        variants={containerVariants}
+        variants={container}
         initial="hidden"
         whileInView="visible"
-        viewport={{ once: true, amount: 0.1 }}
-        className="relative mx-auto max-w-6xl"
+        viewport={{ once: true, amount: 0.15 }}
+        className="mx-auto max-w-6xl rounded-3xl border border-[var(--surface-border)] bg-[linear-gradient(135deg,color-mix(in_srgb,var(--accent)_12%,var(--surface)),var(--surface))] p-6 sm:p-8 md:p-10"
       >
-        <motion.div variants={itemVariants} className="max-w-3xl">
-          <span className="text-[11px] font-medium uppercase tracking-[0.25em] text-blue-400">
-            {t("eyebrow")}
-          </span>
-          <h2 className="mt-4 text-5xl font-semibold leading-[1.05] tracking-tight text-zinc-50 md:text-8xl">
-            {t("titleStart")}{" "}
-            <span className="bg-gradient-to-r from-blue-400 via-violet-400 to-blue-400 bg-clip-text text-transparent">
-              {t("titleAccent")}
-            </span>{" "}
-            {t("titleEnd")}
-          </h2>
-          <p className="mt-6 max-w-2xl text-base leading-relaxed text-zinc-400 md:text-lg">
-            {t("description")}
-          </p>
-        </motion.div>
+        <div className="grid gap-8 lg:grid-cols-12">
+          <motion.div variants={item} className="lg:col-span-7">
+            <p className="font-mono text-[11px] text-[var(--muted)]">{t("eyebrow")}</p>
+            <h2 className="mt-4 max-w-xl text-3xl font-bold tracking-tight text-[var(--foreground)] md:text-5xl">
+              {t("title")}
+            </h2>
+            <p className="mt-4 max-w-xl text-base leading-relaxed text-[var(--muted)]">
+              {t("description")}
+            </p>
+          </motion.div>
 
-        <motion.div
-          variants={itemVariants}
-          className="mt-10 flex flex-wrap items-center gap-4"
-        >
-          <span className="inline-flex items-center gap-2 rounded-full border border-emerald-500/20 bg-emerald-500/10 px-4 py-2 text-xs font-medium text-emerald-300">
-            <span className="size-2 rounded-full bg-emerald-400 shadow-[0_0_10px_rgba(52,211,153,0.9)]" />
-            {t("availability")}
-          </span>
-
-          <a
-            href={`mailto:${contact.email}`}
-            className="text-sm text-zinc-400 transition-colors duration-300 hover:text-zinc-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500"
+          <motion.div
+            variants={item}
+            className="rounded-2xl border border-[var(--surface-border)] bg-[var(--inner-bg)] p-5 text-center lg:col-span-5"
           >
-            {contact.email}
-          </a>
-        </motion.div>
-
-        <motion.div
-          variants={itemVariants}
-          className="mt-10 flex flex-col gap-3 sm:flex-row"
-        >
-          {socialLinks.map((social) => {
-            const Icon = socialIcons[social.id];
-
-            return (
-              <MagneticButton
-                key={social.id}
-                href={social.href}
-                target="_blank"
-                rel="noreferrer"
-                ariaLabel={t(social.id)}
-                className="h-14 border border-white/10 bg-white/5 px-6 text-zinc-50 hover:bg-white/10"
+            <div className="mx-auto flex max-w-sm flex-col items-center gap-3 rounded-xl border border-[var(--surface-border)] bg-[var(--card-bg)] px-4 py-5">
+              <div className="flex min-w-0 items-center gap-2">
+                <Mail className="size-4 shrink-0 text-[var(--muted)]" />
+                <span className="truncate font-mono text-sm text-[var(--foreground)]">
+                  {contact.email}
+                </span>
+              </div>
+              <button
+                type="button"
+                onClick={copyEmail}
+                className="inline-flex items-center gap-1.5 rounded-lg bg-[var(--accent)] px-3 py-1.5 text-[12px] font-medium text-[var(--accent-foreground)] transition-opacity hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]"
               >
-                <Icon className="size-5" aria-hidden />
-                {t(social.id)}
-              </MagneticButton>
-            );
-          })}
-        </motion.div>
+                <Copy className="size-3.5" />
+                {copied ? t("copied") : t("copyEmail")}
+              </button>
+            </div>
 
-        <motion.div variants={itemVariants} className="relative mt-6 w-fit">
-          <button
-            type="button"
-            onClick={handleCopy}
-            aria-label={t("copyEmail")}
-            className="inline-flex h-11 items-center gap-2 rounded-full border border-white/10 bg-white/5 px-5 text-sm font-medium text-zinc-300 backdrop-blur-md transition-colors duration-300 hover:border-blue-500/40 hover:text-zinc-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500"
-          >
-            {copyState === "copied" ? (
-              <Check className="size-4 text-emerald-400" aria-hidden />
-            ) : (
-              <Copy className="size-4" aria-hidden />
-            )}
-            {copyState === "copied"
-              ? t("copied")
-              : copyState === "failed"
-                ? t("copyFailed")
-                : t("copyEmail")}
-          </button>
-
-          <AnimatePresence>
-            {copyState === "copied" && (
-              <motion.span
-                role="status"
-                initial={{ opacity: 0, y: 8, scale: 0.9 }}
-                animate={{ opacity: 1, y: 0, scale: 1 }}
-                exit={{ opacity: 0, y: 8, scale: 0.9 }}
-                transition={{ duration: 0.25, ease: EASE }}
-                className="pointer-events-none absolute -top-11 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full border border-emerald-500/20 bg-zinc-900 px-3 py-1 text-xs font-medium text-emerald-300 shadow-lg"
-              >
-                {t("copied")}
-              </motion.span>
-            )}
-          </AnimatePresence>
-        </motion.div>
+            <div className="mx-auto mt-3 grid max-w-sm grid-cols-3 gap-2">
+              {socials.map(({ id, href, Icon }) => (
+                <a
+                  key={id}
+                  href={href}
+                  target="_blank"
+                  rel="noreferrer noopener"
+                  className="flex items-center justify-center gap-1.5 rounded-xl border border-[var(--surface-border)] px-2 py-3 text-sm text-[var(--foreground)] transition-colors hover:border-[var(--accent)] hover:text-[var(--accent)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]"
+                >
+                  <Icon className="size-4" />
+                  <span className="hidden sm:inline">{t(id)}</span>
+                </a>
+              ))}
+            </div>
+          </motion.div>
+        </div>
       </motion.div>
     </section>
   );

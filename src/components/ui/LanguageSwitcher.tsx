@@ -19,7 +19,6 @@ export function LanguageSwitcher({ className }: LanguageSwitcherProps) {
 
   const changeLocale = (nextLocale: (typeof routing.locales)[number]) => {
     if (nextLocale === locale) return;
-
     scrollToTop();
     router.replace(pathname, { locale: nextLocale, scroll: false });
   };
@@ -29,7 +28,7 @@ export function LanguageSwitcher({ className }: LanguageSwitcherProps) {
       role="group"
       aria-label={t("language")}
       className={cn(
-        "inline-flex items-center rounded-full border border-white/10 bg-white/5 p-1",
+        "inline-flex w-[76px] shrink-0 items-center justify-center gap-0.5 rounded-lg border border-[var(--surface-border)] p-0.5",
         className,
       )}
     >
@@ -40,10 +39,10 @@ export function LanguageSwitcher({ className }: LanguageSwitcherProps) {
           aria-pressed={locale === option}
           onClick={() => changeLocale(option)}
           className={cn(
-            "rounded-full px-3 py-1 text-[11px] font-semibold uppercase tracking-wider transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500",
+            "inline-flex h-7 w-8 items-center justify-center rounded-md font-mono text-[10px] font-semibold uppercase tracking-wider transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]",
             locale === option
-              ? "bg-zinc-950 text-zinc-50"
-              : "text-zinc-400 hover:text-zinc-50",
+              ? "bg-[var(--accent)] text-[var(--accent-foreground)]"
+              : "text-[var(--muted)] hover:text-[var(--foreground)]",
           )}
         >
           {option}

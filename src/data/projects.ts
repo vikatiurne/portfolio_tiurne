@@ -2,18 +2,18 @@ import type { Project } from "@/types";
 
 export const projects: Project[] = [
   {
-    id: "travel-budget-planner",
+    id: "english-learning",
     number: "01",
     size: "featured",
     accent: "blue",
-    stack: ["Next.js", "TypeScript", "Redux Toolkit", "MongoDB", "i18next", "Vercel"],
+    stack: ["Next.js", "Prisma", "PostgreSQL", "Redis", "Strapi", "Docker"],
   },
   {
     id: "wine-service-admin",
     number: "02",
     size: "wide",
     accent: "violet",
-    stack: ["React", "TypeScript", "REST API", "Data Viz", "Drag & Drop"],
+    stack: ["React Query", "TypeScript", "Complex Forms", "Data Viz", "Drag & Drop", "REST API"],
   },
   {
     id: "organization-chart",
@@ -37,11 +37,11 @@ export const projects: Project[] = [
     stack: ["Next.js", "TypeScript", "Server Actions", "Zod", "Auth.js v5", "OpenAI"],
   },
   {
-    id: "english-learning",
+    id: "travel-budget-planner",
     number: "06",
     size: "standard",
     accent: "rose",
-    stack: ["Next.js", "Prisma", "PostgreSQL", "Redis", "Strapi", "Docker"],
+    stack: ["Next.js", "TypeScript", "Redux Toolkit", "Node.js", "MongoDB", "i18next", "Vercel"],
   },
   {
     id: "art-metall-erp",

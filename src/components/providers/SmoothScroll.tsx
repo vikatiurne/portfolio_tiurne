@@ -13,8 +13,8 @@ import Lenis from "lenis";
 
 type SmoothScrollContextValue = {
   scrollToTop: () => void;
-  stopScroll: () => void;
-  startScroll: () => void;
+  lockScroll: () => void;
+  unlockScroll: () => void;
 };
 
 const SmoothScrollContext = createContext<SmoothScrollContextValue | null>(null);
@@ -31,6 +31,7 @@ export function useSmoothScroll() {
 
 export function SmoothScroll({ children }: { children: ReactNode }) {
   const lenisRef = useRef<Lenis | null>(null);
+  const lockCountRef = useRef(0);
 
   useEffect(() => {
     const lenis = new Lenis({
@@ -42,6 +43,10 @@ export function SmoothScroll({ children }: { children: ReactNode }) {
 
     lenisRef.current = lenis;
 
+    if (lockCountRef.current > 0) {
+      lenis.stop();
+    }
+
     return () => {
       lenis.destroy();
       lenisRef.current = null;
@@ -52,17 +57,22 @@ export function SmoothScroll({ children }: { children: ReactNode }) {
     lenisRef.current?.scrollTo(0, { immediate: true, force: true });
   }, []);
 
-  const stopScroll = useCallback(() => {
+  const lockScroll = useCallback(() => {
+    lockCountRef.current += 1;
     lenisRef.current?.stop();
   }, []);
 
-  const startScroll = useCallback(() => {
-    lenisRef.current?.start();
+  const unlockScroll = useCallback(() => {
+    lockCountRef.current = Math.max(0, lockCountRef.current - 1);
+
+    if (lockCountRef.current === 0) {
+      lenisRef.current?.start();
+    }
   }, []);
 
   const value = useMemo(
-    () => ({ scrollToTop, stopScroll, startScroll }),
-    [scrollToTop, stopScroll, startScroll],
+    () => ({ scrollToTop, lockScroll, unlockScroll }),
+    [scrollToTop, lockScroll, unlockScroll],
   );
 
   return (

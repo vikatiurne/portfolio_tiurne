@@ -8,23 +8,23 @@ export async function Footer() {
   const t = await getTranslations("Footer");
 
   return (
-    <footer className="border-t border-white/5 bg-surface/30 px-6 py-10 md:px-10">
-      <div className="mx-auto flex max-w-6xl flex-col gap-6 md:flex-row md:items-center md:justify-between">
+    <footer className="border-t border-[var(--surface-border)] px-4 py-8">
+      <div className="mx-auto flex max-w-6xl flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <p className="text-sm font-semibold text-zinc-50">{contact.name}</p>
-          <p className="mt-1 text-xs text-zinc-500">{t("role")}</p>
+          <p className="text-sm font-semibold text-[var(--foreground)]">{contact.name}</p>
+          <p className="mt-1 font-mono text-[11px] text-[var(--muted)]">{t("role")}</p>
         </div>
 
-        <p className="text-xs text-zinc-600">
+        <p className="font-mono text-[11px] text-[var(--muted)]">
           © <CurrentYear /> {contact.name}. {t("rights")}
         </p>
 
         <Link
           href="#home"
-          className="inline-flex w-fit items-center gap-2 text-xs font-medium text-zinc-400 transition-colors duration-300 hover:text-zinc-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500"
+          className="inline-flex w-fit items-center gap-2 font-mono text-[11px] text-[var(--muted)] transition-colors hover:text-[var(--foreground)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]"
         >
           {t("backToTop")}
-          <ArrowUp className="size-4" aria-hidden />
+          <ArrowUp className="size-3.5" aria-hidden />
         </Link>
       </div>
     </footer>

@@ -1,162 +1,155 @@
 "use client";
 
-import { useEffect, useRef, type ComponentType } from "react";
-import { motion, useAnimationFrame, useMotionValue, type Variants } from "framer-motion";
+import { motion, type Variants } from "framer-motion";
 import { useTranslations } from "next-intl";
-import { Camera, Cable, Sparkles } from "lucide-react";
-import {
-  SiDocker,
-  SiMongodb,
-  SiNextdotjs,
-  SiNodedotjs,
-  SiPrisma,
-  SiPostgresql,
-  SiReact,
-  SiRedis,
-  SiRedux,
-  SiStrapi,
-  SiTypescript,
-  SiVercel,
-  SiVitest,
-  SiZod,
-} from "react-icons/si";
 import { EASE } from "@/constants/animation";
-import { techStack, type TechIconKey } from "@/data/tech-stack";
+import { TechIcon } from "@/components/ui/TechIcon";
+import { type TechIconKey } from "@/data/tech-stack";
+import { cn } from "@/lib/utils";
 
-const containerVariants: Variants = {
+const container: Variants = {
   hidden: {},
-  visible: { transition: { staggerChildren: 0.1 } },
+  visible: { transition: { staggerChildren: 0.08 } },
 };
 
-const itemVariants: Variants = {
-  hidden: { opacity: 0, y: 24 },
-  visible: {
-    opacity: 1,
-    y: 0,
-    transition: { duration: 0.8, ease: EASE },
+const item: Variants = {
+  hidden: { opacity: 0, y: 20 },
+  visible: { opacity: 1, y: 0, transition: { duration: 0.6, ease: EASE } },
+};
+
+const groups = [
+  {
+    id: "frontend",
+    className: "md:col-span-2 md:row-span-2",
+    tilesClass: "grid-cols-2",
+    size: "xl" as const,
+    icons: ["react", "nextjs", "typescript", "redux", "zod", "vitest"] as TechIconKey[],
   },
+  {
+    id: "backend",
+    className: "md:col-span-2",
+    tilesClass: "grid-cols-2 sm:grid-cols-3",
+    size: "md" as const,
+    icons: ["node", "prisma", "postgres", "redis", "mongodb", "strapi"] as TechIconKey[],
+  },
+  {
+    id: "hardware",
+    className: "md:col-span-1",
+    tilesClass: "grid-cols-1",
+    size: "sm" as const,
+    icons: ["serial", "camera", "speech"] as TechIconKey[],
+  },
+  {
+    id: "infra",
+    className: "md:col-span-1",
+    tilesClass: "grid-cols-1",
+    size: "sm" as const,
+    icons: ["ai", "docker", "vercel"] as TechIconKey[],
+  },
+];
+
+const iconLabels: Record<TechIconKey, string> = {
+  react: "React",
+  nextjs: "Next.js",
+  typescript: "TypeScript",
+  node: "Node.js",
+  prisma: "Prisma",
+  postgres: "PostgreSQL",
+  redis: "Redis",
+  mongodb: "MongoDB",
+  redux: "Redux Toolkit",
+  docker: "Docker",
+  vercel: "Vercel",
+  zod: "Zod",
+  vitest: "Vitest",
+  strapi: "Strapi",
+  serial: "Web Serial",
+  camera: "Media Devices",
+  speech: "Speech Recognition API",
+  ai: "AI/LLM",
 };
-
-type TechIcon = ComponentType<{ className?: string }>;
-
-const icons: Record<TechIconKey, TechIcon> = {
-  react: SiReact,
-  nextjs: SiNextdotjs,
-  typescript: SiTypescript,
-  node: SiNodedotjs,
-  prisma: SiPrisma,
-  postgres: SiPostgresql,
-  redis: SiRedis,
-  mongodb: SiMongodb,
-  redux: SiRedux,
-  docker: SiDocker,
-  vercel: SiVercel,
-  zod: SiZod,
-  vitest: SiVitest,
-  strapi: SiStrapi,
-  serial: Cable,
-  camera: Camera,
-  ai: Sparkles,
-};
-
-function TechRow({ hidden = false }: { hidden?: boolean }) {
-  return (
-    <div className="flex shrink-0 items-center gap-3 pr-3" aria-hidden={hidden}>
-      {techStack.map((item) => {
-        const Icon = icons[item.icon];
-
-        return (
-          <div
-            key={item.name}
-            className="flex shrink-0 items-center gap-3 rounded-full border border-white/10 bg-white/5 px-4 py-2 backdrop-blur-md"
-          >
-            <Icon className="size-5 text-zinc-300" />
-            <span className="text-sm font-medium text-zinc-300">
-              {item.name}
-            </span>
-          </div>
-        );
-      })}
-    </div>
-  );
-}
 
 export function TechStack() {
   const t = useTranslations("TechStack");
-  const trackRef = useRef<HTMLDivElement>(null);
-  const rowWidth = useRef(0);
-  const x = useMotionValue(0);
-
-  useEffect(() => {
-    const firstRow = trackRef.current?.firstElementChild;
-
-    if (!firstRow) return;
-
-    const measure = () => {
-      rowWidth.current = firstRow.getBoundingClientRect().width;
-    };
-
-    measure();
-
-    const observer = new ResizeObserver(measure);
-    observer.observe(firstRow);
-
-    return () => observer.disconnect();
-  }, []);
-
-  useAnimationFrame((_, delta) => {
-    const width = rowWidth.current;
-
-    if (!width) return;
-
-    const next = x.get() - delta * 0.06;
-
-    x.set(next <= -width ? next + width : next);
-  });
 
   return (
-    <section
-      id="tech-stack"
-      className="relative overflow-hidden border-t border-white/5 bg-surface/10 py-20"
-    >
+    <section id="tech-stack" className="scroll-mt-32 px-4 py-20 md:py-28">
       <motion.div
-        variants={containerVariants}
+        variants={container}
         initial="hidden"
         whileInView="visible"
         viewport={{ once: true, amount: 0.1 }}
-        className="mx-auto max-w-6xl px-6 md:px-10"
+        className="mx-auto max-w-6xl"
       >
-        <motion.div variants={itemVariants} className="max-w-2xl">
-          <span className="text-[11px] font-medium uppercase tracking-[0.25em] text-blue-400">
+        <motion.div variants={item} className="max-w-2xl">
+          <span className="font-mono text-[11px] uppercase tracking-[0.2em] text-[var(--muted)]">
             {t("eyebrow")}
           </span>
-          <h2 className="mt-4 text-3xl font-semibold tracking-tight text-zinc-50 md:text-5xl">
+          <h2 className="mt-4 text-3xl font-bold tracking-tight text-[var(--foreground)] md:text-5xl">
             {t("title")}
           </h2>
-          <p className="mt-4 text-sm leading-relaxed text-zinc-400 md:text-base">
+          <p className="mt-4 text-base leading-relaxed text-[var(--muted)]">
             {t("description")}
           </p>
         </motion.div>
+
+        <div className="mt-12 grid grid-cols-1 gap-4 md:grid-cols-4">
+          {groups.map((group) => (
+            <motion.article
+              key={group.id}
+              variants={item}
+              className={cn(
+                "rounded-3xl border border-[var(--surface-border)] bg-[linear-gradient(135deg,color-mix(in_srgb,var(--accent)_12%,var(--surface)),var(--surface))] p-5 sm:p-6",
+                // "rounded-3xl border border-[var(--surface-border)] bg-[linear-gradient(160deg,color-mix(in_srgb,var(--inner-bg)_28%,var(--card-bg)),var(--card-bg))] p-5 sm:p-6",
+                group.className,
+              )}
+            >
+              <h3 className="text-base font-semibold text-[var(--foreground)]">
+                {t(`groups.${group.id}.title`)}
+              </h3>
+              <div className={cn("mt-4 grid gap-3", group.tilesClass)}>
+                {group.icons.map((icon) => {
+                  const xl = group.size === "xl";
+                  return (
+                    <div
+                      key={icon}
+                      className={cn(
+                        "rounded-xl border border-[var(--surface-border)] bg-[var(--inner-bg)]",
+                        xl
+                          ? "flex flex-col items-start gap-3 p-5"
+                          : "flex items-center gap-3 px-3 py-3",
+                      )}
+                    >
+                      <TechIcon
+                        name={icon}
+                        className={cn(
+                          "shrink-0 text-[var(--muted)]",
+                          xl ? "size-8" : "size-5",
+                        )}
+                      />
+                      <div className="min-w-0">
+                        <p
+                          className={cn(
+                            "font-mono text-[var(--foreground)]",
+                            xl ? "text-base" : "truncate text-sm",
+                          )}
+                        >
+                          {iconLabels[icon]}
+                        </p>
+                        {xl && (
+                          <p className="mt-0.5 text-xs leading-snug text-[var(--muted)]">
+                            {t(`descriptions.${icon}`)}
+                          </p>
+                        )}
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
+            </motion.article>
+          ))}
+        </div>
       </motion.div>
-
-      <div
-        aria-label={t("marqueeLabel")}
-        className="relative mt-12 overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_10%,black_90%,transparent)]"
-      >
-        <motion.div ref={trackRef} className="marquee-track flex" style={{ x }}>
-          <TechRow />
-          <TechRow hidden />
-        </motion.div>
-
-        <div
-          aria-hidden
-          className="pointer-events-none absolute inset-y-0 left-0 z-10 w-16 bg-gradient-to-r from-surface/10 to-transparent md:w-32"
-        />
-        <div
-          aria-hidden
-          className="pointer-events-none absolute inset-y-0 right-0 z-10 w-16 bg-gradient-to-l from-surface/10 to-transparent md:w-32"
-        />
-      </div>
     </section>
   );
 }

@@ -11,45 +11,62 @@
     "letsTalk": "Let's talk",
     "openNavigation": "Open navigation",
     "closeNavigation": "Close navigation",
-    "language": "Language"
+    "language": "Language",
+    "techStack": "Stack"
   },
   "Hero": {
-    "role": "Frontend / Fullstack Engineer",
-    "titleStart": "Building",
-    "titleAccent": "complex",
-    "titleEnd": "web applications.",
-    "description": "I turn ambitious ideas into fast, accessible products — from Web APIs and hardware integrations to AI-powered fullstack systems.",
-    "cta": "View Projects",
-    "about": "About me",
-    "scroll": "Scroll to explore"
+    "eyebrow": "Kharkiv / Remote · React · Next.js · TypeScript",
+    "title": "I design complex interfaces, Web API integrations, and fullstack AI products.",
+    "description": "Hi, I’m Viktoriya Tiurne — a Front-End / Fullstack engineer with nearly 3 years of commercial experience. I build admin panels, analytics dashboards, browser-based hardware services, and multi-provider AI systems with a focus on clean architecture and maintainability.",
+    "ctaProjects": "View projects",
+    "ctaCase": "ERP refactor case",
+    "metrics": {
+      "experience": {
+        "label": "Commercial experience",
+        "value": "~3 years",
+        "description": "Commercial development of web products and internal systems."
+      },
+      "refactor": {
+        "label": "ERP layer refactor",
+        "value": "-35% / -65%",
+        "description": "Less code, easier maintenance, faster changes."
+      },
+      "specialization": {
+        "label": "Specialization",
+        "value": "Web APIs + AI",
+        "description": "Hardware integrations and AI features in production."
+      }
+    }
   },
   "Projects": {
-    "eyebrow": "Portfolio",
-    "title": "Projects with real complexity.",
-    "description": "From hardware integrations to AI systems — each project solves a concrete problem.",
+    "eyebrow": "Projects",
+    "title": "Projects with real complexity",
+    "description": "Each block shows a key architectural or product detail — no empty placeholders.",
     "items": {
       "travel-budget-planner": {
         "title": "Travel Budget Planner",
         "category": "Web App / Fullstack",
-        "description": "Real-time budget calculation, dynamic lists, fuel calculator and guest/user modes.",
+        "description": "A web app for planning and calculating trip budgets. Guests can quickly estimate costs by category, while signed-in users can save trips and track actual expenses.",
         "role": "Fullstack engineer",
         "highlights": [
-          "Real-time budget calculation with instant total updates.",
-          "Dynamic expense lists with flexible categories.",
-          "Fuel calculator for trip cost planning.",
-          "Separate modes for guests and authenticated users."
+          "Category-based budget calculation with an instant total.",
+          "Dynamic lists (multiple items, splitting, deletion).",
+          "Built-in fuel cost calculator (distance, consumption, price, people).",
+          "Guest (no sign-up) and authenticated user scenarios.",
+          "Full delivery cycle from client to Vercel deployment."
         ]
       },
       "wine-service-admin": {
         "title": "Wine Service Admin Panel",
         "category": "Frontend / Complex UI",
-        "description": "Flavor profile builder, chemical analysis charts, AI scenario setup and multilingual support.",
+        "description": "The client side of a multi-module admin panel for a wine service and community. It combines reference-data management, proposal moderation, wine chemistry analytics, rating statistics, events, and AI scenario configuration.",
         "role": "Frontend engineer",
         "highlights": [
-          "Flavor profile builder with deeply interconnected fields.",
-          "Interactive chemical analysis charts.",
-          "AI scenario setup through controlled forms.",
-          "Full multilingual interface support."
+          "Flavor profile template builder (type, color, aromas, tastes) with instant preview.",
+          "Reference data and multilingual content management (drag-and-drop lists).",
+          "Chemical analysis and metric dynamics (sugar, pH, acidity charts).",
+          "Rating statistics with filtering by age and gender.",
+          "AI prompt configuration for different scenarios (scanner, sommelier)."
         ]
       },
       "organization-chart": {
@@ -112,100 +129,228 @@
           "Support for 4 roles with different access rights."
         ]
       }
-    }
+    },
+    "liveDemo": "Live demo",
+    "blueprints": {
+      "english-learning": {
+        "header": "lingua-ai.vercel.app",
+        "badge": "CEFR A1–C2",
+        "tiles": [
+          {
+            "label": "LLM Layer",
+            "value": "OpenRouter / Gemini"
+          },
+          {
+            "label": "Caching",
+            "value": "Redis + Zod"
+          },
+          {
+            "label": "Infra",
+            "value": "Docker + Strapi"
+          }
+        ]
+      },
+      "art-metall-erp": {
+        "header": "ERP · 7 tables × 4 roles",
+        "badge": "28 configs",
+        "tiles": [
+          {
+            "label": "Tables",
+            "value": "14k → 9k"
+          },
+          {
+            "label": "Drawer",
+            "value": "-65%"
+          },
+          {
+            "label": "Schemas",
+            "value": "React Flow + dnd-kit"
+          }
+        ]
+      },
+      "b2b-marketplace": {
+        "header": "minimarketplace.vercel.app",
+        "badge": "Auth.js v5",
+        "tiles": [
+          {
+            "label": "Access",
+            "value": "Role Gate + DB"
+          },
+          {
+            "label": "Search",
+            "value": "AI JSON + Zod"
+          },
+          {
+            "label": "Tests",
+            "value": "Vitest + Neon DB"
+          }
+        ]
+      },
+      "manufacturing-packing": {
+        "header": "Web APIs + Hardware",
+        "badge": "Hardware & Live",
+        "tiles": [
+          {
+            "label": "Weighing",
+            "value": "Serial + QR"
+          },
+          {
+            "label": "Print",
+            "value": "Auto labels"
+          },
+          {
+            "label": "QA",
+            "value": "Protocol emulator"
+          }
+        ]
+      },
+      "travel-budget-planner": {
+        "header": "Web APIs + Travel Planner",
+        "badge": "Hardware & Live",
+        "tiles": [
+          {
+            "label": "Weighing",
+            "value": "Serial + QR"
+          },
+          {
+            "label": "Budget",
+            "value": "Multi-currency"
+          },
+          {
+            "label": "Localization",
+            "value": "UK / EN"
+          }
+        ]
+      },
+      "wine-service-admin": {
+        "header": "Admin Panel · Data Viz",
+        "badge": "Complex UI",
+        "tiles": [
+          {
+            "label": "Profiles",
+            "value": "Flavor builder"
+          },
+          {
+            "label": "Analytics",
+            "value": "Charts + API"
+          },
+          {
+            "label": "AI",
+            "value": "Scenarios"
+          }
+        ]
+      },
+      "organization-chart": {
+        "header": "Org Chart · Data Viz",
+        "badge": "React Flow",
+        "tiles": [
+          {
+            "label": "Nodes",
+            "value": "Custom nodes"
+          },
+          {
+            "label": "Layout",
+            "value": "dagre auto"
+          },
+          {
+            "label": "Search",
+            "value": "Highlight"
+          }
+        ]
+      }
+    },
+    "media": "Media",
+    "details": "Project details"
   },
   "ERPCaseStudy": {
-    "eyebrow": "Case Study / Art-Metall ERP",
-    "title": "Less code. More control.",
-    "description": "A large-scale ERP refactor: cut the codebase by 35% and drawer logic by 65% while keeping flexibility for 7 tables and 4 roles.",
+    "eyebrow": "Case Study · Art-Metall ERP",
+    "title": "Refactoring tables and drawer logic",
+    "description": "A large-scale ERP layer refactor: unified tables, extracted complex drawer logic, and modular configuration for different roles.",
+    "trigger": "ERP refactor case",
+    "details": "Case details",
+    "close": "Close",
     "metrics": {
-      "codeTitle": "Codebase",
-      "drawerTitle": "Drawer logic",
-      "before": "Before",
-      "after": "After",
-      "lines": "lines",
-      "codeReduction": "code reduction",
-      "drawerReduction": "logic reduction"
-    },
-    "modules": {
-      "title": "System modules",
-      "description": "Every module shares the same data architecture while keeping its own access scenarios.",
-      "items": {
-        "warehouse": {
-          "title": "Warehouse",
-          "description": "Stock levels, item movement and reservations in real time."
-        },
-        "procurement": {
-          "title": "Procurement",
-          "description": "Requests, suppliers and approval of purchasing decisions."
-        },
-        "finance": {
-          "title": "Finance",
-          "description": "Payments, budgeting and control over financial operations."
-        },
-        "reports": {
-          "title": "Reports",
-          "description": "Cross-module summaries with flexible filters and export."
-        }
+      "code": {
+        "value": "-35%",
+        "label": "14,000 → 9,000 lines"
+      },
+      "drawer": {
+        "value": "-65%",
+        "label": "drawer (4,200 → 1,500)"
+      },
+      "time": {
+        "value": "hours",
+        "label": "instead of 1–2 days per table"
       }
-    },
-    "architecture": {
-      "title": "Architecture decisions",
-      "description": "Instead of duplicated interfaces — configuration, reuse and clear responsibility boundaries.",
-      "items": {
-        "columns": {
-          "title": "Column system",
-          "description": "Modular column configuration for 7 tables without copying UI code."
-        },
-        "roles": {
-          "title": "Role scenarios",
-          "description": "4 roles with distinct permissions and data display options."
-        },
-        "drawer": {
-          "title": "Extracted drawer logic",
-          "description": "Refactoring the complex layer reduced its code by roughly 65%."
-        }
-      }
-    },
-    "outcome": {
-      "title": "Outcome",
-      "description": "Changes became cheaper to maintain, and new modules are added through configuration instead of copying logic."
     }
   },
   "TechStack": {
-    "eyebrow": "Tech stack",
-    "title": "Tools I use every day.",
-    "description": "From typed frontends to server logic, data and hardware integrations.",
-    "marqueeLabel": "Technologies I work with"
+    "eyebrow": "Stack",
+    "title": "Technologies and tools.",
+    "description": "Tools I use to build reliable products.",
+    "marqueeLabel": "Technologies I work with",
+    "groups": {
+      "frontend": {
+        "title": "Interfaces, state, and validation"
+      },
+      "backend": {
+        "title": "Server logic, DB, and CMS"
+      },
+      "hardware": {
+        "title": "Hardware"
+      },
+      "infra": {
+        "title": "AI and deploy"
+      }
+    },
+    "descriptions": {
+      "react": "UI library",
+      "nextjs": "React framework",
+      "typescript": "Type safety",
+      "redux": "State management",
+      "zod": "Schema validation",
+      "vitest": "Unit tests",
+      "node": "Server runtime",
+      "prisma": "Database ORM",
+      "postgres": "Relational DB",
+      "redis": "Cache and queues",
+      "mongodb": "Document DB",
+      "strapi": "Headless CMS",
+      "serial": "USB/COM in the browser",
+      "camera": "Camera access",
+      "speech": "Speech recognition",
+      "ai": "LLM integrations",
+      "docker": "Containerization",
+      "vercel": "Deployment"
+    }
   },
   "About": {
-    "eyebrow": "About me",
+    "eyebrow": "About",
     "title": "Engineering is about decisions, not just code.",
     "paragraphs": [
-      "I'm a Frontend / Fullstack engineer building complex web applications — from admin panels and B2B platforms to AI-powered learning products.",
+      "I’m a Frontend / Fullstack engineer building complex web applications — from admin panels and B2B platforms to AI-powered learning products.",
       "I focus on interfaces where visual precision alone is not enough: performance, accessibility and maintainability matter just as much. I enjoy untangling complex logic and turning it into clear modules.",
       "Beyond UI, I work with Web Serial API and Media Devices API for hardware integrations, and build multi-provider AI layers with fallback and caching."
     ],
-    "stats": {
-      "projects": "projects in this portfolio",
-      "refactor": "code reduction in ERP",
-      "roles": "roles in ERP"
-    },
-    "avatar": {
-      "label": "Abstract 3D avatar of an engineer",
-      "role": "Frontend / Fullstack",
-      "focus": "Complex UI · AI · Hardware"
+    "cards": {
+      "languages": {
+        "title": "Languages & communication",
+        "value": "Ukrainian (native) · English B1 (certified)",
+        "description": "A year of weekly conversations with a native speaker and comfortable collaboration in international teams."
+      },
+      "process": {
+        "title": "Engineering process",
+        "value": "Validation, review, and regression control",
+        "description": "TypeScript + Zod typing, Vitest unit/integration tests, and attention to edge cases."
+      }
     }
   },
   "Contact": {
-    "eyebrow": "Contact",
-    "titleStart": "Let's build",
-    "titleAccent": "something",
-    "titleEnd": "great.",
-    "description": "Have a project that needs deep engineering? Message me and we'll discuss the scope, timeline and collaboration format.",
-    "availability": "Open to new projects",
-    "copyEmail": "Copy email",
-    "copied": "Copied!",
+    "eyebrow": "04 · Contact",
+    "title": "Let’s build something reliable together.",
+    "description": "Open to project-based and full-time collaboration. Message me — we’ll discuss the task, timeline, and format.",
+    "copyEmail": "Copy",
+    "copied": "Copied ✓",
     "copyFailed": "Copy failed",
     "linkedin": "LinkedIn",
     "github": "GitHub",
@@ -219,12 +364,30 @@
   "Loading": {
     "label": "Loading portfolio"
   },
+  "Media": {
+    "label": "Project media",
+    "open": "Open photos",
+    "close": "Close photos",
+    "count": "{count, plural, one {# photo} other {# photos}}",
+    "previous": "Previous slide",
+    "next": "Next slide",
+    "slide": "Slide {current} of {total}"
+  },
   "Modal": {
     "description": "Overview",
     "role": "My role",
     "stack": "Stack",
     "highlights": "Key highlights",
+    "links": "Links",
+    "live": "Live demo",
+    "github": "GitHub",
     "open": "Open details",
+    "details": "View details",
     "close": "Close details"
+  },
+  "ThemeSwitcher": {
+    "group": "Color theme",
+    "light": "Light theme",
+    "dark": "Dark theme"
   }
 }

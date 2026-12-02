@@ -18,6 +18,31 @@ export type ProjectAccent =
   | "rose"
   | "indigo";
 
+export type ProjectMediaImageSlide = {
+  type: "image";
+  src: string;
+};
+
+export type ProjectMediaVideoSlide = {
+  type: "video";
+  poster: string;
+  webm?: string;
+  mp4?: string;
+};
+
+export type ProjectMediaSlide = ProjectMediaImageSlide | ProjectMediaVideoSlide;
+
+export type ProjectMedia = {
+  slides: ProjectMediaSlide[];
+};
+
+export type ProjectLinkKind = "live" | "github";
+
+export type ProjectLink = {
+  kind: ProjectLinkKind;
+  href: string;
+};
+
 export type Project = {
   id: ProjectId;
   number: string;
