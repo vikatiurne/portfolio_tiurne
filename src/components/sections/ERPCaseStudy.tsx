@@ -27,11 +27,7 @@ export function ERPCaseStudyModal({ onClose }: { onClose: () => void }) {
     return () => window.removeEventListener("keydown", onKey);
   }, [onClose]);
 
-  const metrics = [
-    { key: "code", color: "text-[var(--accent)]" },
-    { key: "drawer", color: "text-[#34D399]" },
-    { key: "time", color: "text-[#38BDF8]" },
-  ] as const;
+  const metrics = ["code", "drawer", "time"] as const;
 
   return (
     <motion.div
@@ -78,16 +74,16 @@ export function ERPCaseStudyModal({ onClose }: { onClose: () => void }) {
         </p>
 
         <div className="mt-6 grid grid-cols-1 gap-3 sm:grid-cols-3">
-          {metrics.map((m) => (
+          {metrics.map((key) => (
             <div
-              key={m.key}
+              key={key}
               className="rounded-2xl border border-white/10 bg-white/[0.03] p-4"
             >
-              <p className={`text-2xl font-bold tracking-tight ${m.color}`}>
-                {t(`metrics.${m.key}.value`)}
+              <p className="bg-gradient-to-r from-[var(--number-gradient-from)] to-[var(--number-gradient-to)] bg-clip-text text-2xl font-bold tracking-tight text-transparent">
+                {t(`metrics.${key}.value`)}
               </p>
               <p className="mt-1 text-xs leading-relaxed text-zinc-400">
-                {t(`metrics.${m.key}.label`)}
+                {t(`metrics.${key}.label`)}
               </p>
             </div>
           ))}

@@ -2,18 +2,28 @@
 @import "lenis/dist/lenis.css";
 
 :root,
-[data-theme="copper"] {
+[data-theme="violet"] {
   --background: #121417;
   --foreground: #f1efea;
   --surface: #171a1f;
   --surface-border: rgba(255, 255, 255, 0.1);
-  --accent: #d97742;
+  --accent: #8b5cf6;
   --accent-foreground: #ffffff;
+  --accent-text: #a78bfa;
+  --gradient-from: #6366f1;
+  --gradient-to: #a855f7;
+  --number-gradient-from: #6366f1;
+  --number-gradient-to: #a855f7;
   --muted: #a1a1aa;
   --muted-strong: #5f6570;
-  --badge-bg: rgba(217, 119, 66, 0.15);
-  --badge-text: #f0a47a;
-  --grid-dot: rgba(244, 162, 97, 0.08);
+  --badge-bg: rgba(139, 92, 246, 0.15);
+  --badge-text: #c4b5fd;
+  --grid-dot: rgba(139, 92, 246, 0.08);
+  --spotlight-color: rgba(168, 85, 247, 0.15);
+  --card-base: #1f232b;
+  --card-gradient-from: color-mix(in srgb, var(--accent) 12%, var(--card-base));
+  --card-gradient-from-strong: color-mix(in srgb, var(--accent) 20%, var(--card-base));
+  --card-gradient-to: var(--card-base);
   --card-bg: #0e1013;
   --inner-bg: #1c2026;
   --header-bg: rgba(16, 18, 21, 0.9);
@@ -27,11 +37,21 @@
   --surface-border: #d8cfc0;
   --accent: #1e3a5f;
   --accent-foreground: #ffffff;
+  --accent-text: #1e3a5f;
+  --gradient-from: #1e3a5f;
+  --gradient-to: #162c48;
+  --number-gradient-from: #1e3a5f;
+  --number-gradient-to: #1e3a5f;
   --muted: #5a6577;
   --muted-strong: #7a8596;
   --badge-bg: rgba(200, 90, 50, 0.12);
   --badge-text: #a8431e;
   --grid-dot: rgba(30, 41, 59, 0.09);
+  --spotlight-color: rgba(30, 58, 95, 0.12);
+  --card-base: #fcfbf8;
+  --card-gradient-from: #eaf3ff;
+  --card-gradient-from-strong: #e3efff;
+  --card-gradient-to: #fafdff;
   --card-bg: #f8f4ec;
   --inner-bg: #ffffff;
   --header-bg: rgba(252, 251, 248, 0.9);
@@ -72,6 +92,51 @@ body {
   transition-property: background-color, border-color, color, fill, stroke;
   transition-duration: 200ms;
   transition-timing-function: ease;
+}
+
+@layer base {
+  button:not(:disabled),
+  [role="button"]:not([aria-disabled="true"]) {
+    cursor: pointer;
+  }
+}
+
+::selection {
+  background-color: var(--accent);
+  color: var(--accent-foreground);
+}
+
+.spotlight-glow {
+  background: radial-gradient(
+    600px circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
+    var(--spotlight-color),
+    transparent 40%
+  );
+}
+
+.gradient-border-hover::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 30;
+  padding: 1px;
+  border-radius: inherit;
+  background: linear-gradient(to right, var(--gradient-from), var(--gradient-to));
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 200ms ease;
+  -webkit-mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  mask-composite: exclude;
+}
+
+.gradient-border-hover:hover::before {
+  opacity: 1;
 }
 
 .marquee-track {

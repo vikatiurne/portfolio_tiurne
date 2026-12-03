@@ -69,10 +69,15 @@ export async function generateMetadata({
 
 const themeScript = `
   try {
-    const t = localStorage.getItem('portfolio-theme');
-    if (t === 'copper' || t === 'blueprint') document.documentElement.dataset.theme = t;
-    else document.documentElement.dataset.theme = 'copper';
-  } catch { document.documentElement.dataset.theme = 'copper'; }
+    const stored = localStorage.getItem('portfolio-theme');
+    const t = stored === 'copper' ? 'violet' : stored;
+    if (t === 'violet' || t === 'blueprint') {
+      document.documentElement.dataset.theme = t;
+      if (stored === 'copper') localStorage.setItem('portfolio-theme', t);
+    } else {
+      document.documentElement.dataset.theme = 'violet';
+    }
+  } catch { document.documentElement.dataset.theme = 'violet'; }
 `;
 
 export default async function RootLayout({

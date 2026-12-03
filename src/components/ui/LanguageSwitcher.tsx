@@ -39,7 +39,7 @@ export function LanguageSwitcher({ className }: LanguageSwitcherProps) {
           aria-pressed={locale === option}
           onClick={() => changeLocale(option)}
           className={cn(
-            "inline-flex h-7 w-8 items-center justify-center rounded-md font-mono text-[10px] font-semibold uppercase tracking-wider transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]",
+            "inline-flex h-7 w-8 cursor-pointer items-center justify-center rounded-md font-mono text-[10px] font-semibold uppercase tracking-wider transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]",
             locale === option
               ? "bg-[var(--accent)] text-[var(--accent-foreground)]"
               : "text-[var(--muted)] hover:text-[var(--foreground)]",

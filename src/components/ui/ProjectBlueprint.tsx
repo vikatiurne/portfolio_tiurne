@@ -20,14 +20,14 @@ export function ProjectBlueprint({
   return (
     <div
       className={cn(
-        "rounded-2xl border border-[var(--surface-border)] bg-[var(--inner-bg)]",
+        "rounded-2xl border border-(--surface-border) bg-inner",
         large ? "p-5 sm:p-6" : "p-4",
       )}
     >
       <div className="flex items-center justify-between gap-3">
         <span
           className={cn(
-            "truncate font-mono text-[var(--muted)]",
+            "truncate font-mono text-muted",
             large ? "text-xs" : "text-[11px]",
           )}
         >
@@ -35,7 +35,7 @@ export function ProjectBlueprint({
         </span>
         <span
           className={cn(
-            "shrink-0 rounded-full bg-[var(--badge-bg)] font-mono text-[var(--badge-text)]",
+            "shrink-0 rounded-full bg-[var(--badge-bg)] font-mono ",
             large ? "px-3 py-1 text-[11px]" : "px-2.5 py-1 text-[10px]",
           )}
         >

@@ -49,7 +49,7 @@ export function Contact() {
         initial="hidden"
         whileInView="visible"
         viewport={{ once: true, amount: 0.15 }}
-        className="mx-auto max-w-6xl rounded-3xl border border-[var(--surface-border)] bg-[linear-gradient(135deg,color-mix(in_srgb,var(--accent)_12%,var(--surface)),var(--surface))] p-6 sm:p-8 md:p-10"
+        className="mx-auto max-w-6xl rounded-3xl border border-[var(--surface-border)] bg-[linear-gradient(135deg,var(--card-gradient-from),var(--card-gradient-to))] p-6 sm:p-8 md:p-10"
       >
         <div className="grid gap-8 lg:grid-cols-12">
           <motion.div variants={item} className="lg:col-span-7">
@@ -76,7 +76,7 @@ export function Contact() {
               <button
                 type="button"
                 onClick={copyEmail}
-                className="inline-flex items-center gap-1.5 rounded-lg bg-[var(--accent)] px-3 py-1.5 text-[12px] font-medium text-[var(--accent-foreground)] transition-opacity hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]"
+                className="inline-flex cursor-pointer items-center gap-1.5 rounded-lg bg-gradient-to-r from-[var(--gradient-from)] to-[var(--gradient-to)] px-3 py-1.5 text-[12px] font-medium text-[var(--accent-foreground)] transition duration-200 hover:brightness-110 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]"
               >
                 <Copy className="size-3.5" />
                 {copied ? t("copied") : t("copyEmail")}

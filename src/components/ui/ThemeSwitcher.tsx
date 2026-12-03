@@ -6,7 +6,7 @@ import { useTheme, type Theme } from "@/components/providers/ThemeProvider";
 import { cn } from "@/lib/utils";
 
 const themes: { id: Theme; icon: typeof Sun }[] = [
-  { id: "copper", icon: Moon },
+  { id: "violet", icon: Moon },
   { id: "blueprint", icon: Sun },
 ];
 
@@ -23,7 +23,7 @@ export function ThemeSwitcher({ className }: { className?: string }) {
       {themes.map((item) => {
         const active = theme === item.id;
         const Icon = item.icon;
-        const label = item.id === "copper" ? t("dark") : t("light");
+        const label = item.id === "violet" ? t("dark") : t("light");
         return (
           <button
             key={item.id}
@@ -33,7 +33,7 @@ export function ThemeSwitcher({ className }: { className?: string }) {
             title={label}
             onClick={() => setTheme(item.id)}
             className={cn(
-              "inline-flex size-7 items-center justify-center rounded-md transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]",
+              "inline-flex size-7 cursor-pointer items-center justify-center rounded-md transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]",
               active
                 ? "bg-[var(--accent)] text-[var(--accent-foreground)]"
                 : "text-[var(--muted)] hover:text-[var(--foreground)]",

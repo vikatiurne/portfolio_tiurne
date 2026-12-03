@@ -9,7 +9,7 @@ import {
   type ReactNode,
 } from "react";
 
-export type Theme = "copper" | "blueprint";
+export type Theme = "violet" | "blueprint";
 
 type ThemeContextValue = {
   theme: Theme;
@@ -20,9 +20,9 @@ const ThemeContext = createContext<ThemeContextValue | null>(null);
 const STORAGE_KEY = "portfolio-theme";
 
 function getInitialTheme(): Theme {
-  if (typeof document === "undefined") return "copper";
+  if (typeof document === "undefined") return "violet";
   const current = document.documentElement.dataset.theme;
-  return current === "blueprint" ? "blueprint" : "copper";
+  return current === "blueprint" ? "blueprint" : "violet";
 }
 
 export function useTheme() {

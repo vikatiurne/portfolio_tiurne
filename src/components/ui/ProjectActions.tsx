@@ -1,8 +1,7 @@
 "use client";
 
 import { useTranslations } from "next-intl";
-import { ArrowUpRight, ExternalLink, Image as ImageIcon } from "lucide-react";
-import { SiGithub } from "react-icons/si";
+import { ArrowUpRight, Image as ImageIcon } from "lucide-react";
 import { projectLinks } from "@/data/project-links";
 import { projectMedia } from "@/data/project-media";
 import type { Project } from "@/types";
@@ -35,18 +34,6 @@ export function ProjectActions({
 
   return (
     <div className={cn("flex flex-wrap items-center gap-2", isCard && "justify-end")}>
-      {media && onMediaOpen && (
-        <button
-          type="button"
-          onClick={(event) => onMediaOpen(event.currentTarget)}
-          aria-label={`${tMedia("open")} — ${t(`${project.id}.title`)}`}
-          className={actionClasses}
-        >
-          <ImageIcon className="size-3.5" aria-hidden />
-          <span>{tMedia("count", { count: media.slides.length })}</span>
-        </button>
-      )}
-
       {links.map((link) => (
         <a
           key={`${link.kind}-${link.href}`}
@@ -56,15 +43,23 @@ export function ProjectActions({
           aria-label={`${tModal(link.kind)} — ${t(`${project.id}.title`)}`}
           className={actionClasses}
         >
-          {link.kind === "live" ? (
-            <ExternalLink className="size-3.5" aria-hidden />
-          ) : (
-            <SiGithub className="size-3.5" aria-hidden />
-          )}
+         
           <span>{tModal(link.kind)}</span>
           <ArrowUpRight className="size-3 text-[var(--muted)]" aria-hidden />
         </a>
       ))}
+
+      {media && onMediaOpen && (
+        <button
+          type="button"
+          onClick={(event) => onMediaOpen(event.currentTarget)}
+          aria-label={`${tMedia("open")} — ${t(`${project.id}.title`)}`}
+          className={cn(actionClasses, !isCard && "justify-center px-2.5")}
+        >
+          <ImageIcon className="size-3.5" aria-hidden />
+          {isCard && <span>{tMedia("count", { count: media.slides.length })}</span>}
+        </button>
+      )}
     </div>
   );
 }

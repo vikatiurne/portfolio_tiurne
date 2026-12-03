@@ -7,6 +7,7 @@ import { EASE } from "@/constants/animation";
 import { projects } from "@/data/projects";
 import { projectLinks } from "@/data/project-links";
 import { ProjectBlueprint } from "@/components/ui/ProjectBlueprint";
+import { SpotlightCard } from "@/components/ui/SpotlightCard";
 import { useProjectModals } from "@/components/providers/ProjectModalProvider";
 import type { Project } from "@/types";
 
@@ -54,23 +55,23 @@ export function Projects() {
             const live = liveHref(project);
             const isErp = project.id === "art-metall-erp";
             return (
-              <motion.article
-                key={project.id}
-                variants={item}
-                className="group relative flex h-full flex-col rounded-3xl border border-[var(--surface-border)] bg-[linear-gradient(135deg,color-mix(in_srgb,var(--accent)_12%,var(--surface)),var(--surface))] p-5 transition-colors duration-200 hover:border-[var(--accent)] hover:shadow-sm sm:p-6"
-              >
+              <SpotlightCard key={project.id} className="h-full">
+                <motion.article
+                  variants={item}
+                  className="group relative flex h-full flex-col rounded-3xl border border-[var(--surface-border)] bg-[linear-gradient(135deg,var(--card-gradient-from),var(--card-gradient-to))] p-5 transition-colors duration-200 hover:border-transparent hover:shadow-sm sm:p-6"
+                >
                 <button
                   type="button"
                   onClick={() => openProject(project)}
                   aria-label={`${t(`items.${project.id}.title`)} — ${t("details")}`}
-                  className="absolute inset-0 z-0 rounded-3xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]"
+                  className="absolute inset-0 z-0 cursor-pointer rounded-3xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]"
                 />
 
                 <div className="pointer-events-none relative z-10 flex h-full flex-col">
                   <ProjectBlueprint projectId={project.id} />
 
                   <div className="mt-5 flex items-center justify-between gap-3">
-                    <span className="text-[12px] text-[var(--muted)]">
+                    <span className="text-[12px] text-muted">
                       {t(`items.${project.id}.category`)}
                     </span>
                     <div className="pointer-events-auto flex items-center gap-2">
@@ -78,7 +79,7 @@ export function Projects() {
                         type="button"
                         onClick={() => openMedia(project)}
                         aria-label={`${t("media")} — ${t(`items.${project.id}.title`)}`}
-                        className="inline-flex size-7 items-center justify-center rounded-md border border-[var(--surface-border)] text-[var(--muted)] transition-colors hover:border-[var(--accent)] hover:text-[var(--accent)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]"
+                        className="inline-flex size-7 cursor-pointer items-center justify-center rounded-md border border-(--surface-border) text-muted transition-colors hover:border-accent hover:text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
                       >
                         <ImageIcon className="size-3.5" aria-hidden />
                       </button>
@@ -87,7 +88,7 @@ export function Projects() {
                           href={live}
                           target="_blank"
                           rel="noreferrer noopener"
-                          className="inline-flex items-center gap-1 text-[12px] font-medium text-[var(--accent)] transition-opacity hover:opacity-80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]"
+                          className="inline-flex items-center gap-1 text-[12px] font-medium transition-opacity hover:opacity-80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]"
                         >
                           {t("liveDemo")}
                           <ArrowUpRight className="size-3.5" />
@@ -107,7 +108,7 @@ export function Projects() {
                     <button
                       type="button"
                       onClick={openErp}
-                      className="pointer-events-auto mt-4 inline-flex w-fit items-center gap-1 rounded-lg border border-[var(--surface-border)] px-3 py-1.5 text-[12px] font-medium text-[var(--foreground)] transition-colors hover:border-[var(--accent)] hover:text-[var(--accent)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]"
+                      className="pointer-events-auto mt-4 inline-flex w-fit cursor-pointer items-center gap-1 rounded-lg border border-[var(--surface-border)] px-3 py-1.5 text-[12px] font-medium text-[var(--foreground)] transition-colors hover:border-[var(--accent)] hover:text-[var(--accent)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]"
                     >
                       {tErp("details")}
                       <ArrowUpRight className="size-3.5" />
@@ -129,7 +130,8 @@ export function Projects() {
                     </div>
                   </div>
                 </div>
-              </motion.article>
+                </motion.article>
+              </SpotlightCard>
             );
           })}
         </div>

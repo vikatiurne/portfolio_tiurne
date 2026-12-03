@@ -14,7 +14,7 @@ const sectionIds = ["projects", "about", "tech-stack", "contact"];
 
 export function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
-  const [active, setActive] = useState("projects");
+  const [active, setActive] = useState("");
   const t = useTranslations("Navbar");
 
   useEffect(() => {
@@ -23,18 +23,45 @@ export function Navbar() {
       .filter((el): el is HTMLElement => Boolean(el));
     if (elements.length === 0) return;
 
-    const observer = new IntersectionObserver(
-      (entries) => {
-        const visible = entries
-          .filter((e) => e.isIntersecting)
-          .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
-        if (visible?.target.id) setActive(visible.target.id);
-      },
-      { rootMargin: "-20% 0px -65% 0px", threshold: [0.1, 0.3, 0.6] },
-    );
+    let frame = 0;
 
-    elements.forEach((el) => observer.observe(el));
-    return () => observer.disconnect();
+    const updateActive = () => {
+      frame = 0;
+
+      const atBottom =
+        window.innerHeight + window.scrollY >=
+        document.documentElement.scrollHeight - 2;
+
+      if (atBottom) {
+        setActive(elements[elements.length - 1].id);
+        return;
+      }
+
+      let current = "";
+
+      for (const element of elements) {
+        if (element.getBoundingClientRect().top <= 140) {
+          current = element.id;
+        }
+      }
+
+      setActive(current);
+    };
+
+    const handleScroll = () => {
+      if (frame) return;
+      frame = window.requestAnimationFrame(updateActive);
+    };
+
+    updateActive();
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    window.addEventListener("resize", handleScroll);
+
+    return () => {
+      window.removeEventListener("scroll", handleScroll);
+      window.removeEventListener("resize", handleScroll);
+      if (frame) window.cancelAnimationFrame(frame);
+    };
   }, []);
 
   return (
@@ -71,7 +98,7 @@ export function Navbar() {
                 className={cn(
                   "whitespace-nowrap text-[12px] font-medium transition-opacity duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]",
                   isActive
-                    ? "text-[var(--foreground)] opacity-100"
+                    ? "text-[var(--foreground)] underline decoration-[var(--accent)] decoration-2 underline-offset-[6px]"
                     : "text-[var(--muted)] opacity-70 hover:opacity-100",
                 )}
               >
@@ -85,7 +112,7 @@ export function Navbar() {
           <LanguageSwitcher />
           <Link
             href="#contact"
-            className="inline-flex h-9 shrink-0 items-center gap-2 whitespace-nowrap rounded-lg bg-[var(--accent)] px-4 text-sm font-medium text-[var(--accent-foreground)] transition-opacity duration-200 hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]"
+            className="inline-flex h-9 shrink-0 items-center gap-2 whitespace-nowrap rounded-lg bg-gradient-to-r from-[var(--gradient-from)] to-[var(--gradient-to)] px-4 text-sm font-medium text-[var(--accent-foreground)] transition duration-200 hover:brightness-110 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]"
           >
             {t("letsTalk")}
             <ArrowUpRight className="size-4" />
@@ -114,16 +141,26 @@ export function Navbar() {
             transition={{ duration: 0.25, ease: EASE }}
             className="mx-auto mt-2 max-w-6xl rounded-2xl border border-[var(--surface-border)] bg-[var(--surface)] p-3 backdrop-blur-xl md:hidden"
           >
-            {navigationLinks.map((link) => (
-              <Link
-                key={link.href}
-                href={link.href}
-                onClick={() => setIsOpen(false)}
-                className="block rounded-xl px-4 py-3 text-sm text-[var(--muted)] transition-colors duration-200 hover:bg-[var(--inner-bg)] hover:text-[var(--foreground)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]"
-              >
-                {t(link.labelKey)}
-              </Link>
-            ))}
+            {navigationLinks.map((link) => {
+              const id = link.href.replace("#", "");
+              const isActive = active === id;
+
+              return (
+                <Link
+                  key={link.href}
+                  href={link.href}
+                  onClick={() => setIsOpen(false)}
+                  className={cn(
+                    "block rounded-xl px-4 py-3 text-sm transition-colors duration-200 hover:bg-[var(--inner-bg)] hover:text-[var(--foreground)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]",
+                    isActive
+                      ? "text-[var(--foreground)] underline decoration-[var(--accent)] decoration-2 underline-offset-[6px]"
+                      : "text-[var(--muted)]",
+                  )}
+                >
+                  {t(link.labelKey)}
+                </Link>
+              );
+            })}
             <LanguageSwitcher className="mt-3 flex w-fit" />
           </motion.div>
         )}

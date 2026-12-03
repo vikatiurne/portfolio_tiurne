@@ -36,8 +36,8 @@ export default function Image() {
               width: 20,
               height: 20,
               borderRadius: 999,
-              background: "#3b82f6",
-              boxShadow: "0 0 28px rgba(59,130,246,0.9)",
+              background: "#8b5cf6",
+              boxShadow: "0 0 28px rgba(139,92,246,0.9)",
             }}
           />
           <div style={{ fontSize: 26, letterSpacing: 3, color: "#a1a1aa" }}>

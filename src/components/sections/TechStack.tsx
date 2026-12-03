@@ -4,6 +4,7 @@ import { motion, type Variants } from "framer-motion";
 import { useTranslations } from "next-intl";
 import { EASE } from "@/constants/animation";
 import { TechIcon } from "@/components/ui/TechIcon";
+import { SpotlightCard } from "@/components/ui/SpotlightCard";
 import { type TechIconKey } from "@/data/tech-stack";
 import { cn } from "@/lib/utils";
 
@@ -95,15 +96,16 @@ export function TechStack() {
 
         <div className="mt-12 grid grid-cols-1 gap-4 md:grid-cols-4">
           {groups.map((group) => (
-            <motion.article
-              key={group.id}
-              variants={item}
-              className={cn(
-                "rounded-3xl border border-[var(--surface-border)] bg-[linear-gradient(135deg,color-mix(in_srgb,var(--accent)_12%,var(--surface)),var(--surface))] p-5 sm:p-6",
-                // "rounded-3xl border border-[var(--surface-border)] bg-[linear-gradient(160deg,color-mix(in_srgb,var(--inner-bg)_28%,var(--card-bg)),var(--card-bg))] p-5 sm:p-6",
-                group.className,
-              )}
-            >
+            <SpotlightCard key={group.id} className={cn("h-full", group.className)}>
+              <motion.article
+                variants={item}
+                className={cn(
+                  "flex h-full flex-col rounded-3xl border border-[var(--surface-border)] p-5 transition-colors duration-200 hover:border-transparent sm:p-6",
+                  group.id === "hardware"
+                    ? "bg-[linear-gradient(135deg,var(--card-gradient-from-strong),var(--card-gradient-to))]"
+                    : "bg-[linear-gradient(135deg,var(--card-gradient-from),var(--card-gradient-to))]",
+                )}
+              >
               <h3 className="text-base font-semibold text-[var(--foreground)]">
                 {t(`groups.${group.id}.title`)}
               </h3>
@@ -146,7 +148,8 @@ export function TechStack() {
                   );
                 })}
               </div>
-            </motion.article>
+              </motion.article>
+            </SpotlightCard>
           ))}
         </div>
       </motion.div>

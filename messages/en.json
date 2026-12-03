@@ -106,28 +106,16 @@
         ]
       },
       "english-learning": {
-        "title": "English Learning Platform",
+        "title": "Lingua AI — AI-Powered Language Learning Platform",
         "category": "Fullstack / AI",
-        "description": "Multi-provider AI layer with fallback, Redis caching, 15+ entities and Docker Compose.",
-        "role": "Fullstack engineer",
-        "highlights": [
-          "Multi-provider AI layer with provider fallback.",
-          "Redis caching for AI responses.",
-          "15+ entities in the domain model.",
-          "Complete local setup with Docker Compose."
-        ]
+        "description": "A personal English learning platform with an AI tutor (A1–C2). Hybrid Templates + AI architecture, adaptive testing, a gap map, and automatic mistake recycling.",
+        "role": "Fullstack engineer"
       },
       "art-metall-erp": {
-        "title": "Art-Metall ERP",
-        "category": "Case Study / Architecture",
-        "description": "35% code reduction, 65% drawer logic refactor and a modular column system for 7 tables and 4 roles.",
-        "role": "Architect and engineer",
-        "highlights": [
-          "Reduced code from roughly 14,000 to 9,000 lines.",
-          "Refactored drawer logic by roughly 65%.",
-          "Modular column system for 7 data tables.",
-          "Support for 4 roles with different access rights."
-        ]
+        "title": "Art-Metall Admin — Corporate ERP Platform",
+        "category": "Enterprise / ERP / Architecture",
+        "description": "Large-scale ERP platform for managing a manufacturing and trading company. Unifies warehouse, procurement, logistics, finance, and project management in a single ecosystem.",
+        "role": "Frontend / architecture development"
       }
     },
     "liveDemo": "Live demo",
@@ -375,6 +363,7 @@
   },
   "Modal": {
     "description": "Overview",
+    "projectDetails": "Project details",
     "role": "My role",
     "stack": "Stack",
     "highlights": "Key highlights",
@@ -383,11 +372,16 @@
     "github": "GitHub",
     "open": "Open details",
     "details": "View details",
-    "close": "Close details"
+    "close": "Close details",
+    "challenge": "Challenge",
+    "solution": "Solution",
+    "modules": "Key Modules",
+    "results": "Results",
+    "caseStudy": "Case Study"
   },
   "ThemeSwitcher": {
     "group": "Color theme",
-    "light": "Light theme",
-    "dark": "Dark theme"
+    "light": "Light",
+    "dark": "Dark"
   }
 }
