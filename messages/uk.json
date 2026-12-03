@@ -379,6 +379,24 @@
     "results": "Результати",
     "caseStudy": "Кейс"
   },
+  "ProjectDetail": {
+    "backToProjects": "Назад до проєктів",
+    "caseStudy": "Case Study",
+    "projectDetails": "Деталі проєкту",
+    "role": "Моя роль",
+    "stack": "Технології",
+    "liveDemo": "Live Demo",
+    "github": "GitHub",
+    "previousProject": "Попередній проєкт",
+    "nextProject": "Наступний проєкт",
+    "carouselLabel": "Фотографії проєкту",
+    "previousSlide": "Попереднє фото",
+    "nextSlide": "Наступне фото",
+    "goToSlide": "Перейти до фото {index}",
+    "noImages": "Фотографії з'являться незабаром",
+    "noImagesHint": "Тут буде карусель із зображеннями проєкту.",
+    "imageAlt": "{title} — зображення {index}"
+  },
   "ThemeSwitcher": {
     "group": "Тема оформлення",
     "light": "Світла",
