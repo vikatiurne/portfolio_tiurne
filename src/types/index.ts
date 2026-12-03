@@ -1,3 +1,5 @@
+import type { AppLocale } from "@/i18n/routing";
+
 export type ProjectId =
   | "travel-budget-planner"
   | "wine-service-admin"
@@ -18,10 +20,61 @@ export type ProjectAccent =
   | "rose"
   | "indigo";
 
+export type ProjectMediaImageSlide = {
+  type: "image";
+  src: string;
+};
+
+export type ProjectMediaVideoSlide = {
+  type: "video";
+  poster: string;
+  webm?: string;
+  mp4?: string;
+};
+
+export type ProjectMediaSlide = ProjectMediaImageSlide | ProjectMediaVideoSlide;
+
+export type ProjectMedia = {
+  slides: ProjectMediaSlide[];
+};
+
+export type ProjectLinkKind = "live" | "github";
+
+export type ProjectLink = {
+  kind: ProjectLinkKind;
+  href: string;
+};
+
+export type ProjectDetails = Record<AppLocale, string[]>;
+
+export type CaseStudySection = {
+  title: string;
+  items: string[];
+};
+
+export type CaseStudyStat = {
+  value: string;
+  label: string;
+};
+
+export type ProjectCaseStudy = {
+  stats: CaseStudyStat[];
+  longDescription?: string;
+  challenge: CaseStudySection;
+  solution: CaseStudySection;
+  features: CaseStudySection;
+  results: CaseStudySection;
+  stack: string[];
+};
+
+export type ProjectCaseStudyI18n = Record<AppLocale, ProjectCaseStudy>;
+
 export type Project = {
   id: ProjectId;
   number: string;
   size: ProjectSize;
   accent: ProjectAccent;
   stack: string[];
+  details: ProjectDetails;
+  caseStudy?: ProjectCaseStudyI18n;
 };

@@ -2,25 +2,25 @@ import type { Metadata, Viewport } from "next";
 import { notFound } from "next/navigation";
 import { NextIntlClientProvider } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Inter, JetBrains_Mono } from "next/font/google";
 import { SmoothScroll } from "@/components/providers/SmoothScroll";
+import { ThemeProvider } from "@/components/providers/ThemeProvider";
 import { LoadingScreen } from "@/components/ui/LoadingScreen";
 import { isAppLocale, routing } from "@/i18n/routing";
 import "../globals.css";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
+const inter = Inter({
+  variable: "--font-inter",
+  subsets: ["latin", "cyrillic"],
 });
 
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
+const jetBrainsMono = JetBrains_Mono({
+  variable: "--font-jetbrains-mono",
+  subsets: ["latin", "cyrillic"],
 });
 
 export const viewport: Viewport = {
-  themeColor: "#09090b",
-  colorScheme: "dark",
+  colorScheme: "dark light",
 };
 
 export function generateStaticParams() {
@@ -67,6 +67,19 @@ export async function generateMetadata({
   };
 }
 
+const themeScript = `
+  try {
+    const stored = localStorage.getItem('portfolio-theme');
+    const t = stored === 'copper' ? 'violet' : stored;
+    if (t === 'violet' || t === 'blueprint') {
+      document.documentElement.dataset.theme = t;
+      if (stored === 'copper') localStorage.setItem('portfolio-theme', t);
+    } else {
+      document.documentElement.dataset.theme = 'violet';
+    }
+  } catch { document.documentElement.dataset.theme = 'violet'; }
+`;
+
 export default async function RootLayout({
   children,
   params,
@@ -82,14 +95,20 @@ export default async function RootLayout({
   return (
     <html
       lang={locale}
-      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
+      className={`${inter.variable} ${jetBrainsMono.variable} h-full antialiased`}
+      suppressHydrationWarning
     >
-      <body className="min-h-full bg-background font-sans text-zinc-50 antialiased">
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+      </head>
+      <body className="min-h-full bg-background font-sans text-foreground antialiased">
         <NextIntlClientProvider>
-          <SmoothScroll>
-            <LoadingScreen />
-            {children}
-          </SmoothScroll>
+          <ThemeProvider>
+            <SmoothScroll>
+              <LoadingScreen />
+              {children}
+            </SmoothScroll>
+          </ThemeProvider>
         </NextIntlClientProvider>
       </body>
     </html>

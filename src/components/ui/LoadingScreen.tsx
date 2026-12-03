@@ -1,82 +1,48 @@
 "use client";
 
-import {
-  useEffect,
-  useLayoutEffect,
-  useState,
-} from "react";
-import { AnimatePresence, motion } from "framer-motion";
+import { useEffect, useState } from "react";
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { useTranslations } from "next-intl";
 import { EASE } from "@/constants/animation";
 
 const STORAGE_KEY = "portfolio-visited";
-const useIsomorphicLayoutEffect =
-  typeof window === "undefined" ? useEffect : useLayoutEffect;
+
+function shouldShowLoading(): boolean {
+  if (typeof window === "undefined") return false;
+  try {
+    if (sessionStorage.getItem(STORAGE_KEY)) return false;
+    sessionStorage.setItem(STORAGE_KEY, "1");
+    return true;
+  } catch {
+    return false;
+  }
+}
 
 export function LoadingScreen() {
   const t = useTranslations("Loading");
-  const [isVisible, setIsVisible] = useState(true);
+  const reduceMotion = useReducedMotion();
+  const [show, setShow] = useState(shouldShowLoading);
 
-  useIsomorphicLayoutEffect(() => {
-    let visited = false;
-
-    try {
-      visited = sessionStorage.getItem(STORAGE_KEY) === "true";
-    } catch {
-      visited = false;
-    }
-
-    if (visited) {
-      setIsVisible(false);
-      return;
-    }
-
-    const timer = setTimeout(() => {
-      try {
-        sessionStorage.setItem(STORAGE_KEY, "true");
-      } catch {}
-
-      setIsVisible(false);
-    }, 1400);
-
-    return () => clearTimeout(timer);
-  }, []);
+  useEffect(() => {
+    if (!show) return;
+    const timer = window.setTimeout(() => setShow(false), 1400);
+    return () => window.clearTimeout(timer);
+  }, [show]);
 
   return (
     <AnimatePresence>
-      {isVisible && (
+      {show && (
         <motion.div
-          data-loading-screen
           initial={{ opacity: 1 }}
           exit={{ opacity: 0 }}
-          transition={{ duration: 0.5, ease: EASE }}
-          className="fixed inset-0 z-[200] flex flex-col items-center justify-center gap-6 bg-background"
+          transition={{ duration: reduceMotion ? 0 : 0.4, ease: EASE }}
+          className="fixed inset-0 z-[200] flex items-center justify-center bg-[var(--background)]"
         >
-          <motion.div
-            initial={{ scale: 0.8, opacity: 0 }}
-            animate={{ scale: 1, opacity: 1 }}
-            transition={{ duration: 0.6, ease: EASE }}
-            className="relative flex size-20 items-center justify-center rounded-full border border-white/10 bg-white/5 backdrop-blur-xl"
-          >
-            <span className="size-3 rounded-full bg-blue-500 shadow-[0_0_18px_rgba(59,130,246,0.9)]" />
-            <motion.span
-              animate={{ scale: [1, 1.3, 1], opacity: [0.6, 0, 0.6] }}
-              transition={{ duration: 1.2, repeat: Infinity, ease: EASE }}
-              className="absolute inset-0 rounded-full border border-blue-500/30"
-            />
-          </motion.div>
-
-          <p className="text-[11px] font-medium uppercase tracking-[0.3em] text-zinc-500">
-            {t("label")}
-          </p>
-
-          <div className="h-px w-40 overflow-hidden bg-white/10">
-            <motion.div
-              initial={{ width: 0 }}
-              animate={{ width: "100%" }}
-              transition={{ duration: 1.4, ease: EASE }}
-              className="h-full bg-gradient-to-r from-blue-500 to-violet-500"
-            />
+          <div className="flex flex-col items-center gap-4">
+            <div className="flex size-12 items-center justify-center rounded-xl bg-[var(--accent)] font-mono text-sm font-semibold text-[var(--accent-foreground)]">
+              VT
+            </div>
+            <p className="font-mono text-[11px] text-[var(--muted)]">{t("label")}</p>
           </div>
         </motion.div>
       )}

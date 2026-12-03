@@ -15,6 +15,7 @@ export type TechIconKey =
   | "strapi"
   | "serial"
   | "camera"
+  | "speech"
   | "ai";
 
 export const techStack: { name: string; icon: TechIconKey }[] = [
@@ -34,5 +35,6 @@ export const techStack: { name: string; icon: TechIconKey }[] = [
   { name: "Vercel", icon: "vercel" },
   { name: "Web Serial API", icon: "serial" },
   { name: "Media Devices API", icon: "camera" },
+  { name: "Speech Recognition API", icon: "speech" },
   { name: "AI / LLM", icon: "ai" },
 ];
