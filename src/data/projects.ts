@@ -7,6 +7,12 @@ export const projects: Project[] = [
     size: "featured",
     accent: "blue",
     stack: ["Next.js 14", "TypeScript", "Prisma", "PostgreSQL", "Redis", "Strapi", "Docker", "Monorepo"],
+    gallery: [
+      "/projects/english-learning/slide-1.jpg",
+      "/projects/english-learning/slide-2.jpg",
+      "/projects/english-learning/slide-3.jpg",
+      "/projects/english-learning/slide-4.jpg",
+    ],
     details: {
       uk: [
         "Розробила multi-provider AI-шар (OpenRouter, Google Gemini, DeepSeek) з автоматичним fallback.",
@@ -174,6 +180,7 @@ export const projects: Project[] = [
     size: "standard",
     accent: "indigo",
     stack: ["React 18", "TypeScript", "Vite", "MobX", "TanStack Table", "React Hook Form", "Zod", "React Flow"],
+    gallery: [],
     details: {
       uk: ["Детальний кейс нижче."],
       en: ["Detailed case study below."],
@@ -287,6 +294,12 @@ export const projects: Project[] = [
     size: "wide",
     accent: "violet",
     stack: ["React Query", "TypeScript", "Complex Forms", "Drag & Drop", "REST API"],
+    gallery: [
+      "/projects/wine/slida-1.jpg",
+      "/projects/wine/slida-2.jpg",
+      "/projects/wine/slida-3.jpg",
+      "/projects/wine/slida-4.jpg",
+    ],
     details: {
       uk: [
         "Конструктор шаблонів смакового профілю вина (тип, колір, аромати, смаки, характеристики) з миттєвим прев'ю.",
@@ -310,6 +323,7 @@ export const projects: Project[] = [
     size: "standard",
     accent: "cyan",
     stack: ["React", "TypeScript", "React Flow", "dagre"],
+    gallery: [],
     details: {
       uk: [
         "Кастомні вузли підрозділів і співробітників з лічильниками та списками.",
@@ -333,6 +347,7 @@ export const projects: Project[] = [
     size: "standard",
     accent: "emerald",
     stack: ["React", "TypeScript", "Web Serial API", "Media Devices API"],
+    gallery: [],
     details: {
       uk: [
         "Пряма робота з електронними вагами через Web Serial API (USB/COM, парсинг протоколу, перевірка BCC).",
@@ -354,6 +369,7 @@ export const projects: Project[] = [
     size: "wide",
     accent: "amber",
     stack: ["Next.js", "TypeScript", "Server Actions", "Zod", "Auth.js v5", "OpenAI"],
+    gallery: [],
     details: {
       uk: [
         "Модель прихованих контактів на рівні даних.",
@@ -377,6 +393,7 @@ export const projects: Project[] = [
     size: "standard",
     accent: "rose",
     stack: ["Next.js", "TypeScript", "Redux Toolkit", "Node.js", "MongoDB", "i18next", "Vercel"],
+    gallery: [],
     details: {
       uk: [
         "Розрахунок бюджету за категоріями та миттєвий підсумок (розміщення, транспорт, страхування, дорожні збори, харчування, активності).",

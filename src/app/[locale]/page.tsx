@@ -7,9 +7,7 @@ import { Projects } from "@/components/sections/Projects";
 import { TechStack } from "@/components/sections/TechStack";
 import { Footer } from "@/components/layout/Footer";
 import { Navbar } from "@/components/ui/Navbar";
-import { ProjectModals } from "@/components/ui/ProjectModals";
 import { StickyMarquee } from "@/components/ui/StickyMarquee";
-import { ProjectModalProvider } from "@/components/providers/ProjectModalProvider";
 import { isAppLocale } from "@/i18n/routing";
 
 export default async function Home({ params }: PageProps<"/[locale]">) {
@@ -22,7 +20,7 @@ export default async function Home({ params }: PageProps<"/[locale]">) {
   setRequestLocale(locale);
 
   return (
-    <ProjectModalProvider>
+    <>
       <StickyMarquee />
       <Navbar />
 
@@ -34,8 +32,7 @@ export default async function Home({ params }: PageProps<"/[locale]">) {
         <Contact />
       </main>
 
-      <ProjectModals />
       <Footer />
-    </ProjectModalProvider>
+    </>
   );
 }

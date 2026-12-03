@@ -8,7 +8,7 @@ import { projects } from "@/data/projects";
 import { projectLinks } from "@/data/project-links";
 import { ProjectBlueprint } from "@/components/ui/ProjectBlueprint";
 import { SpotlightCard } from "@/components/ui/SpotlightCard";
-import { useProjectModals } from "@/components/providers/ProjectModalProvider";
+import { Link } from "@/i18n/navigation";
 import type { Project } from "@/types";
 
 const container: Variants = {
@@ -24,7 +24,6 @@ const item: Variants = {
 export function Projects() {
   const t = useTranslations("Projects");
   const tErp = useTranslations("ERPCaseStudy");
-  const { openProject, openMedia, openErp } = useProjectModals();
 
   const liveHref = (project: Project) =>
     projectLinks[project.id]?.find((link) => link.kind === "live")?.href;
@@ -60,76 +59,73 @@ export function Projects() {
                   variants={item}
                   className="group relative flex h-full flex-col rounded-3xl border border-[var(--surface-border)] bg-[linear-gradient(135deg,var(--card-gradient-from),var(--card-gradient-to))] p-5 transition-colors duration-200 hover:border-transparent hover:shadow-sm sm:p-6"
                 >
-                <button
-                  type="button"
-                  onClick={() => openProject(project)}
-                  aria-label={`${t(`items.${project.id}.title`)} — ${t("details")}`}
-                  className="absolute inset-0 z-0 cursor-pointer rounded-3xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]"
-                />
+                  <Link
+                    href={`/projects/${project.id}`}
+                    aria-label={`${t(`items.${project.id}.title`)} — ${t("details")}`}
+                    className="absolute inset-0 z-0 rounded-3xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]"
+                  />
 
-                <div className="pointer-events-none relative z-10 flex h-full flex-col">
-                  <ProjectBlueprint projectId={project.id} />
+                  <div className="pointer-events-none relative z-10 flex h-full flex-col">
+                    <ProjectBlueprint projectId={project.id} />
 
-                  <div className="mt-5 flex items-center justify-between gap-3">
-                    <span className="text-[12px] text-muted">
-                      {t(`items.${project.id}.category`)}
-                    </span>
-                    <div className="pointer-events-auto flex items-center gap-2">
-                      <button
-                        type="button"
-                        onClick={() => openMedia(project)}
-                        aria-label={`${t("media")} — ${t(`items.${project.id}.title`)}`}
-                        className="inline-flex size-7 cursor-pointer items-center justify-center rounded-md border border-(--surface-border) text-muted transition-colors hover:border-accent hover:text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
-                      >
-                        <ImageIcon className="size-3.5" aria-hidden />
-                      </button>
-                      {live && (
-                        <a
-                          href={live}
-                          target="_blank"
-                          rel="noreferrer noopener"
-                          className="inline-flex items-center gap-1 text-[12px] font-medium transition-opacity hover:opacity-80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]"
+                    <div className="mt-5 flex items-center justify-between gap-3">
+                      <span className="text-[12px] text-muted">
+                        {t(`items.${project.id}.category`)}
+                      </span>
+                      <div className="pointer-events-auto flex items-center gap-2">
+                        <Link
+                          href={`/projects/${project.id}#gallery`}
+                          aria-label={`${t("media")} — ${t(`items.${project.id}.title`)}`}
+                          className="inline-flex size-7 items-center justify-center rounded-md border border-(--surface-border) text-muted transition-colors hover:border-accent hover:text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
                         >
-                          {t("liveDemo")}
-                          <ArrowUpRight className="size-3.5" />
-                        </a>
-                      )}
-                    </div>
-                  </div>
-
-                  <h3 className="mt-3 text-xl font-bold tracking-tight text-[var(--foreground)]">
-                    {t(`items.${project.id}.title`)}
-                  </h3>
-                  <p className="mt-2 text-sm leading-relaxed text-[var(--muted)]">
-                    {t(`items.${project.id}.description`)}
-                  </p>
-
-                  {isErp && (
-                    <button
-                      type="button"
-                      onClick={openErp}
-                      className="pointer-events-auto mt-4 inline-flex w-fit cursor-pointer items-center gap-1 rounded-lg border border-[var(--surface-border)] px-3 py-1.5 text-[12px] font-medium text-[var(--foreground)] transition-colors hover:border-[var(--accent)] hover:text-[var(--accent)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]"
-                    >
-                      {tErp("details")}
-                      <ArrowUpRight className="size-3.5" />
-                    </button>
-                  )}
-
-                  <div className="mt-auto pt-5">
-                    <div className="border-t border-[var(--surface-border)] pt-4">
-                      <ul className="flex flex-wrap gap-2">
-                        {project.stack.map((tech) => (
-                          <li
-                            key={tech}
-                            className="rounded-md border border-[var(--surface-border)] px-2.5 py-1 font-mono text-[11px] text-[var(--muted)]"
+                          <ImageIcon className="size-3.5" aria-hidden />
+                        </Link>
+                        {live && (
+                          <a
+                            href={live}
+                            target="_blank"
+                            rel="noreferrer noopener"
+                            className="inline-flex items-center gap-1 text-[12px] font-medium transition-opacity hover:opacity-80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]"
                           >
-                            {tech}
-                          </li>
-                        ))}
-                      </ul>
+                            {t("liveDemo")}
+                            <ArrowUpRight className="size-3.5" />
+                          </a>
+                        )}
+                      </div>
+                    </div>
+
+                    <h3 className="mt-3 text-xl font-bold tracking-tight text-[var(--foreground)]">
+                      {t(`items.${project.id}.title`)}
+                    </h3>
+                    <p className="mt-2 text-sm leading-relaxed text-[var(--muted)]">
+                      {t(`items.${project.id}.description`)}
+                    </p>
+
+                    {isErp && (
+                      <Link
+                        href={`/projects/${project.id}`}
+                        className="pointer-events-auto mt-4 inline-flex w-fit items-center gap-1 rounded-lg border border-[var(--surface-border)] px-3 py-1.5 text-[12px] font-medium text-[var(--foreground)] transition-colors hover:border-[var(--accent)] hover:text-[var(--accent)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]"
+                      >
+                        {tErp("details")}
+                        <ArrowUpRight className="size-3.5" />
+                      </Link>
+                    )}
+
+                    <div className="mt-auto pt-5">
+                      <div className="border-t border-[var(--surface-border)] pt-4">
+                        <ul className="flex flex-wrap gap-2">
+                          {project.stack.map((tech) => (
+                            <li
+                              key={tech}
+                              className="rounded-md border border-[var(--surface-border)] px-2.5 py-1 font-mono text-[11px] text-[var(--muted)]"
+                            >
+                              {tech}
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
                     </div>
                   </div>
-                </div>
                 </motion.article>
               </SpotlightCard>
             );

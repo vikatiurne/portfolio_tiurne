@@ -75,6 +75,7 @@ export type Project = {
   size: ProjectSize;
   accent: ProjectAccent;
   stack: string[];
+  gallery: string[];
   details: ProjectDetails;
   caseStudy?: ProjectCaseStudyI18n;
 };

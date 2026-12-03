@@ -4,7 +4,6 @@ import { motion, useReducedMotion, type Variants } from "framer-motion";
 import { useTranslations } from "next-intl";
 import { ArrowDown, Layers } from "lucide-react";
 import { EASE } from "@/constants/animation";
-import { useProjectModals } from "@/components/providers/ProjectModalProvider";
 import { Link as LocalizedLink } from "@/i18n/navigation";
 
 const container: Variants = {
@@ -22,7 +21,6 @@ const metrics = ["experience", "refactor", "specialization"] as const;
 export function Hero() {
   const t = useTranslations("Hero");
   const reduceMotion = useReducedMotion();
-  const { openErp } = useProjectModals();
 
   return (
     <section id="home" className="relative overflow-hidden px-4 pb-20 pt-16 sm:pt-20 md:pb-28">
@@ -64,14 +62,13 @@ export function Hero() {
             {t("ctaProjects")}
             <ArrowDown className="size-4" />
           </LocalizedLink>
-          <button
-            type="button"
-            onClick={openErp}
-            className="inline-flex h-11 cursor-pointer items-center gap-2 rounded-lg border border-[var(--surface-border)] bg-transparent px-5 text-sm font-medium text-[var(--foreground)] transition-colors duration-200 hover:bg-[var(--surface)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]"
+          <LocalizedLink
+            href="/projects/art-metall-erp"
+            className="inline-flex h-11 items-center gap-2 rounded-lg border border-[var(--surface-border)] bg-transparent px-5 text-sm font-medium text-[var(--foreground)] transition-colors duration-200 hover:bg-[var(--surface)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]"
           >
             {t("ctaCase")}
             <Layers className="size-4" />
-          </button>
+          </LocalizedLink>
         </motion.div>
 
         <motion.div

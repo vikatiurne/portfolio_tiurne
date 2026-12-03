@@ -379,6 +379,24 @@
     "results": "Results",
     "caseStudy": "Case Study"
   },
+  "ProjectDetail": {
+    "backToProjects": "Back to projects",
+    "caseStudy": "Case Study",
+    "projectDetails": "Project details",
+    "role": "My role",
+    "stack": "Tech stack",
+    "liveDemo": "Live Demo",
+    "github": "GitHub",
+    "previousProject": "Previous project",
+    "nextProject": "Next project",
+    "carouselLabel": "Project photos",
+    "previousSlide": "Previous photo",
+    "nextSlide": "Next photo",
+    "goToSlide": "Go to photo {index}",
+    "noImages": "Photos coming soon",
+    "noImagesHint": "A project image carousel will appear here.",
+    "imageAlt": "{title} — image {index}"
+  },
   "ThemeSwitcher": {
     "group": "Color theme",
     "light": "Light",
