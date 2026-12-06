@@ -70,39 +70,39 @@
         ]
       },
       "organization-chart": {
-        "title": "Interactive Organization Chart",
-        "category": "Frontend / Data Viz",
-        "description": "Custom nodes, auto layout, dynamic data loading on expand and search with highlighting.",
+        "title": "OrgChart — Interactive Organizational Structure Visualization",
+        "category": "Frontend / Data Visualization",
+        "description": "A frontend app for exploring a company's multi-level organizational structure. Interactive department tree with search, focus, and employee profile cards.",
         "role": "Frontend engineer",
         "highlights": [
-          "Custom nodes with rich data structures.",
-          "Auto layout for large hierarchies.",
-          "Dynamic data loading when nodes expand.",
-          "Search with highlighting for matching employees."
+          "Interactive tree with department expand/collapse, zoom, and minimap.",
+          "Directory-wide search that expands ancestors and focuses the camera.",
+          "Progressive employee loading in batches of 5.",
+          "Employee profile card with a return path to the node on the chart."
         ]
       },
       "manufacturing-packing": {
-        "title": "Manufacturing Packing App",
-        "category": "Web API / Hardware",
-        "description": "Scales over USB/COM, QR scanning via webcam, automatic label printing and a QA emulator.",
-        "role": "Frontend & Web API engineer",
+        "title": "Weighing & Labeling — Hardware-Integrated Production App",
+        "category": "Web APIs / Hardware Integration",
+        "description": "A web app for production operators that combines product identification, production data retrieval, weighing with electronic scales via Web Serial API, and label preparation for printing.",
+        "role": "Frontend & Web APIs engineer",
         "highlights": [
-          "Direct scale connection via USB/COM using Web Serial API.",
-          "QR code scanning through the webcam.",
-          "Automatic label printing without a backend.",
-          "Protocol emulator for QA testing."
+          "Product identification via QR code or manual entry.",
+          "Streaming scale readings through Web Serial API with packet buffering.",
+          "Manual mode when the camera or scales are unavailable.",
+          "Scale simulators for development and testing without hardware."
         ]
       },
       "b2b-marketplace": {
-        "title": "B2B Marketplace",
+        "title": "N5Deal — Fullstack B2B Marketplace for Financial Licenses",
         "category": "Fullstack / Backend Heavy",
-        "description": "Type-safe server actions, hidden contact model, strict JSON-validated AI search and integration tests.",
+        "description": "A B2B marketplace for trading licensed financial assets (EMI, PI, MiCA/CASP, VASP). A three-sided system (buyer, seller, manager) with anonymous contact handling, strict role-based authorization, and AI search.",
         "role": "Fullstack engineer",
         "highlights": [
-          "Type-safe server actions across the client/server boundary.",
-          "Hidden contact model to protect communications.",
-          "AI search with strict JSON response validation.",
-          "Integration tests for critical flows."
+          "Three-sided system: buyer, seller, and manager.",
+          "Blind Contact through Inquiry without exposing email or phone.",
+          "AI Smart Search with Zod validation, timeout, and keyword fallback.",
+          "Append-only audit log and 191 Vitest tests."
         ]
       },
       "english-learning": {
@@ -390,9 +390,22 @@
     "previousProject": "Previous project",
     "nextProject": "Next project",
     "carouselLabel": "Project photos",
+    "galleryTitle": "App screens",
+    "allScreenshots": "All screenshots",
+    "galleryHint": "Hover a card to expand it. Click to view it full screen.",
+    "architectureTitle": "Architecture: problem → solution",
+    "challengeLabel": "PROBLEM:",
+    "solutionLabel": "SOLUTION:",
+    "engineeringResults": "Engineering results",
+    "screenLabel": "Screen {index}",
+    "expand": "Expand",
+    "close": "Close",
+    "lightboxLabel": "Full-screen image viewer",
+    "lightboxCounter": "{current} of {total}",
     "previousSlide": "Previous photo",
     "nextSlide": "Next photo",
     "goToSlide": "Go to photo {index}",
+    "goToPage": "Go to page {page}",
     "noImages": "Photos coming soon",
     "noImagesHint": "A project image carousel will appear here.",
     "imageAlt": "{title} — image {index}"

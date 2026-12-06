@@ -57,11 +57,18 @@ export type CaseStudyStat = {
   label: string;
 };
 
+export type ArchitecturePair = {
+  theme: string;
+  challenge: string;
+  solution: string;
+};
+
 export type ProjectCaseStudy = {
   stats: CaseStudyStat[];
   longDescription?: string;
   challenge: CaseStudySection;
   solution: CaseStudySection;
+  architecture?: ArchitecturePair[];
   features: CaseStudySection;
   results: CaseStudySection;
   stack: string[];
