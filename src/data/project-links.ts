@@ -10,4 +10,7 @@ export const projectLinks: Partial<Record<ProjectId, ProjectLink[]>> = {
   "b2b-marketplace": [
     { kind: "live", href: "https://minimarketplace-six.vercel.app" },
   ],
+  "organization-chart": [
+    { kind: "live", href: "https://org-chart-project.viktoriya.workers.dev/" },
+  ],
 };
